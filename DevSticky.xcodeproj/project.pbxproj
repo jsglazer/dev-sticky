@@ -1,0 +1,723 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		098A2A73BF81620AD212EAB4 /* MacCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA34BEB0BBD69E4FD3C1A1C5 /* MacCommands.swift */; };
+		0B86E98FE3A7796D4C29C547 /* DirectoryWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9C75FA5BF78B26E2FA74DCC /* DirectoryWatcher.swift */; };
+		12E461183DEB520709393991 /* StickyWindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 740C4D087B07E45C1156596F /* StickyWindowManager.swift */; };
+		15F595349E995FD9C6B55171 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 071318BC6A8367D045452B6C /* AppModel.swift */; };
+		179BFCDD7AEE942871B1426F /* DevStyleKit in Frameworks */ = {isa = PBXBuildFile; productRef = 0EF89815871920D7807FDCBB /* DevStyleKit */; };
+		1963EECACCE02A552220FF37 /* EditorController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA854FB1D3E79754081D77C /* EditorController.swift */; };
+		1DC27541F9596DA87597E0A5 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 071318BC6A8367D045452B6C /* AppModel.swift */; };
+		23C63DC59F8DE288376C0FD0 /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06782DA0E57058F860832AC0 /* EditorView.swift */; };
+		2BA4140DE4F8BC856F9599A9 /* EditorEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5440E75E741BF35502C1555 /* EditorEnvironment.swift */; };
+		2C0F10C368D9A69D48A5DD9F /* DirectoryWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9C75FA5BF78B26E2FA74DCC /* DirectoryWatcher.swift */; };
+		33D071D8FA26C66B08593B8F /* EditorResources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31BD5C9D8A8F0A40CA816917 /* EditorResources.swift */; };
+		35D3E1762850B9781A436ECF /* UbiquitousKeyValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = 631CDE514FD5685AA2F11706 /* UbiquitousKeyValues.swift */; };
+		51C2FB7C7CA6CF29E003E78E /* StickyWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 318BF0A2ECE32E8EBE4E831D /* StickyWindowController.swift */; };
+		533B3CCF8E67B19C70233E2F /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3FBD232A913C9CF84F67A4B9 /* Carbon.framework */; };
+		5BF196234C9D207FD3B71905 /* NoteColor+UI.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA59300A9C5A6AA57390123F /* NoteColor+UI.swift */; };
+		5DA8A08C85418CB32878C434 /* IOSRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAFC17ED78988D9AC982360 /* IOSRootView.swift */; };
+		621B6DF3F2B6FDA1EC184F53 /* DevStyleKit in Frameworks */ = {isa = PBXBuildFile; productRef = D9588E59545709E061D336E5 /* DevStyleKit */; };
+		6BC12349597B85F910071CAE /* UbiquitousKeyValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = 631CDE514FD5685AA2F11706 /* UbiquitousKeyValues.swift */; };
+		6DDA1F55118982068940ACA1 /* Editor in Resources */ = {isa = PBXBuildFile; fileRef = F87A5E8356C18C19B87E4315 /* Editor */; };
+		7398F4ED9ED3C2E71965B593 /* NoteCSSEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 267833A6BBF82858873DEABD /* NoteCSSEditor.swift */; };
+		74D78187C4D91D6FA3359415 /* StickyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA5E2945F16725B6812B14E8 /* StickyApp.swift */; };
+		76F97EBEEF574EE1136D01BA /* EditorSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9331A8C9BFE2CC507FD834AB /* EditorSchemeHandler.swift */; };
+		7B29FCF697CE0AC615294505 /* EditorEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5440E75E741BF35502C1555 /* EditorEnvironment.swift */; };
+		7E1A5E17D8D9C27533B5DC96 /* NoteColor+UI.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA59300A9C5A6AA57390123F /* NoteColor+UI.swift */; };
+		853C20E7656020D374E519D9 /* HotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AF59EA1AF5B24B235181071 /* HotKey.swift */; };
+		8647E986DB6A5D2F266E053B /* UbiquityDownloadMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D727E78182AFEF4DCF10A7B4 /* UbiquityDownloadMonitor.swift */; };
+		8653A29379D3FC1D918513FA /* ConflictBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A43FEB7303F5BE9D66ED1D25 /* ConflictBanner.swift */; };
+		88346C479D1C5A64D4D400CC /* EditorResources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31BD5C9D8A8F0A40CA816917 /* EditorResources.swift */; };
+		8AC411B83B49E4FF1820AFB3 /* StickyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA5E2945F16725B6812B14E8 /* StickyApp.swift */; };
+		8F0C4DF2F2070F7E4CC37BEB /* IOSRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAFC17ED78988D9AC982360 /* IOSRootView.swift */; };
+		9C555C236C981BC6C2A78E51 /* UbiquityDownloadMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D727E78182AFEF4DCF10A7B4 /* UbiquityDownloadMonitor.swift */; };
+		A140A7EBF8DDDAB9B3547CBB /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06782DA0E57058F860832AC0 /* EditorView.swift */; };
+		A7E48A62BBB34C016821A84E /* StickyCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9B0CA6FE8ABE50DAF5BE7395 /* StickyCore */; };
+		AEE102F6B45AC1DD0212F677 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DE589DC1CB3D297E69391F9 /* SettingsView.swift */; };
+		B58FD56AFFF5F8EDBB44E33D /* StickyPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B6AFCC6F41D154C535B4B97 /* StickyPanel.swift */; };
+		C4B3E1158FF7AA5D3E72FAF0 /* StyleController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E045FD743147F39E8268714 /* StyleController.swift */; };
+		C6D7BBE0CCB8BF299C53267B /* StickyCore in Frameworks */ = {isa = PBXBuildFile; productRef = F95F9182624A3BDF79466A38 /* StickyCore */; };
+		CF45AE8C9E897D5570F6249D /* MacAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD61917E925BCEC0057D3307 /* MacAppDelegate.swift */; };
+		CF62FB4850F700B8F1A8B4FB /* EditorController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA854FB1D3E79754081D77C /* EditorController.swift */; };
+		DA2CCCC785E5568187E02843 /* Editor in Resources */ = {isa = PBXBuildFile; fileRef = F87A5E8356C18C19B87E4315 /* Editor */; };
+		DEF5C20DA2D1FA4084FC4F03 /* NoteCSSEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 267833A6BBF82858873DEABD /* NoteCSSEditor.swift */; };
+		E12A8D43022039909C931E28 /* StickySession in Frameworks */ = {isa = PBXBuildFile; productRef = 43146AE23C7ABD692A4F6353 /* StickySession */; };
+		EA3166E4128606C6EB859CB0 /* ConflictBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A43FEB7303F5BE9D66ED1D25 /* ConflictBanner.swift */; };
+		EF947DFA70E2066617F0E9C4 /* EditorSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9331A8C9BFE2CC507FD834AB /* EditorSchemeHandler.swift */; };
+		F5A3300E75E9EA17535168C8 /* StyleController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E045FD743147F39E8268714 /* StyleController.swift */; };
+		F63FFD8C23B32B55D38CAB78 /* StickySession in Frameworks */ = {isa = PBXBuildFile; productRef = 0D1AC52DF1002EF5F28869CB /* StickySession */; };
+		FB8FA10D00AF444555808E32 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DE589DC1CB3D297E69391F9 /* SettingsView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		06782DA0E57058F860832AC0 /* EditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorView.swift; sourceTree = "<group>"; };
+		071318BC6A8367D045452B6C /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		267833A6BBF82858873DEABD /* NoteCSSEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteCSSEditor.swift; sourceTree = "<group>"; };
+		2E045FD743147F39E8268714 /* StyleController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleController.swift; sourceTree = "<group>"; };
+		318BF0A2ECE32E8EBE4E831D /* StickyWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickyWindowController.swift; sourceTree = "<group>"; };
+		31BD5C9D8A8F0A40CA816917 /* EditorResources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorResources.swift; sourceTree = "<group>"; };
+		3EAFC17ED78988D9AC982360 /* IOSRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSRootView.swift; sourceTree = "<group>"; };
+		3FA854FB1D3E79754081D77C /* EditorController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorController.swift; sourceTree = "<group>"; };
+		3FBD232A913C9CF84F67A4B9 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
+		494B6ABDD63784C199CC2226 /* DevSticky.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DevSticky.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4B6AFCC6F41D154C535B4B97 /* StickyPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickyPanel.swift; sourceTree = "<group>"; };
+		4DE589DC1CB3D297E69391F9 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		631CDE514FD5685AA2F11706 /* UbiquitousKeyValues.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UbiquitousKeyValues.swift; sourceTree = "<group>"; };
+		740C4D087B07E45C1156596F /* StickyWindowManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickyWindowManager.swift; sourceTree = "<group>"; };
+		7AF59EA1AF5B24B235181071 /* HotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKey.swift; sourceTree = "<group>"; };
+		7F2EC5696BD6F05069606BC5 /* DevSticky-iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "DevSticky-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9331A8C9BFE2CC507FD834AB /* EditorSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorSchemeHandler.swift; sourceTree = "<group>"; };
+		A43FEB7303F5BE9D66ED1D25 /* ConflictBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConflictBanner.swift; sourceTree = "<group>"; };
+		A9C75FA5BF78B26E2FA74DCC /* DirectoryWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectoryWatcher.swift; sourceTree = "<group>"; };
+		CA59300A9C5A6AA57390123F /* NoteColor+UI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NoteColor+UI.swift"; sourceTree = "<group>"; };
+		D5440E75E741BF35502C1555 /* EditorEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorEnvironment.swift; sourceTree = "<group>"; };
+		D727E78182AFEF4DCF10A7B4 /* UbiquityDownloadMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UbiquityDownloadMonitor.swift; sourceTree = "<group>"; };
+		DA34BEB0BBD69E4FD3C1A1C5 /* MacCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacCommands.swift; sourceTree = "<group>"; };
+		EA5E2945F16725B6812B14E8 /* StickyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickyApp.swift; sourceTree = "<group>"; };
+		F23EDD474E29B8B2ED0591F7 /* dev-sticky */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "dev-sticky"; path = .; sourceTree = SOURCE_ROOT; };
+		F87A5E8356C18C19B87E4315 /* Editor */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Editor; path = Sources/StickyApp/Resources/Editor; sourceTree = SOURCE_ROOT; };
+		FD61917E925BCEC0057D3307 /* MacAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacAppDelegate.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4F66FE1AA423DE2CCDA83C78 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C6D7BBE0CCB8BF299C53267B /* StickyCore in Frameworks */,
+				E12A8D43022039909C931E28 /* StickySession in Frameworks */,
+				621B6DF3F2B6FDA1EC184F53 /* DevStyleKit in Frameworks */,
+				533B3CCF8E67B19C70233E2F /* Carbon.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F4A2B8BBAAA01B62472AFF1F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A7E48A62BBB34C016821A84E /* StickyCore in Frameworks */,
+				F63FFD8C23B32B55D38CAB78 /* StickySession in Frameworks */,
+				179BFCDD7AEE942871B1426F /* DevStyleKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		063F7FD1D8891973CDDFC9FF /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A43FEB7303F5BE9D66ED1D25 /* ConflictBanner.swift */,
+				CA59300A9C5A6AA57390123F /* NoteColor+UI.swift */,
+				267833A6BBF82858873DEABD /* NoteCSSEditor.swift */,
+				4DE589DC1CB3D297E69391F9 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		1C0E7278CA51EE4A2BD869FB /* StickyApp */ = {
+			isa = PBXGroup;
+			children = (
+				B0325F376A7940C0FA9D30BF /* App */,
+				934554556339348F21F7A430 /* Editor */,
+				7A06A79A893F1AA1A61DDBC7 /* iOS */,
+				83CF3B13346B980FFF0E95EB /* macOS */,
+				64318841B8C6A6BA1A3E918A /* Resources */,
+				5A210B83ACA0243975D75D89 /* Style */,
+				AAE1D67D1320C8160D9D38F7 /* Sync */,
+				063F7FD1D8891973CDDFC9FF /* Views */,
+			);
+			path = StickyApp;
+			sourceTree = "<group>";
+		};
+		236DE66E53B816FA2F356D87 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				F23EDD474E29B8B2ED0591F7 /* dev-sticky */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		36608A4CA0F987BFC5AA8D3C /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				3FBD232A913C9CF84F67A4B9 /* Carbon.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		5434436859ED8FA2269CABFE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7F2EC5696BD6F05069606BC5 /* DevSticky-iOS.app */,
+				494B6ABDD63784C199CC2226 /* DevSticky.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5A210B83ACA0243975D75D89 /* Style */ = {
+			isa = PBXGroup;
+			children = (
+				2E045FD743147F39E8268714 /* StyleController.swift */,
+			);
+			path = Style;
+			sourceTree = "<group>";
+		};
+		64318841B8C6A6BA1A3E918A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F87A5E8356C18C19B87E4315 /* Editor */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		68B622EFD0924D81B445217C = {
+			isa = PBXGroup;
+			children = (
+				236DE66E53B816FA2F356D87 /* Packages */,
+				CABE34198B00E3D6CA46631D /* Sources */,
+				36608A4CA0F987BFC5AA8D3C /* Frameworks */,
+				5434436859ED8FA2269CABFE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7A06A79A893F1AA1A61DDBC7 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				3EAFC17ED78988D9AC982360 /* IOSRootView.swift */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		83CF3B13346B980FFF0E95EB /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				7AF59EA1AF5B24B235181071 /* HotKey.swift */,
+				FD61917E925BCEC0057D3307 /* MacAppDelegate.swift */,
+				DA34BEB0BBD69E4FD3C1A1C5 /* MacCommands.swift */,
+				4B6AFCC6F41D154C535B4B97 /* StickyPanel.swift */,
+				318BF0A2ECE32E8EBE4E831D /* StickyWindowController.swift */,
+				740C4D087B07E45C1156596F /* StickyWindowManager.swift */,
+			);
+			path = macOS;
+			sourceTree = "<group>";
+		};
+		934554556339348F21F7A430 /* Editor */ = {
+			isa = PBXGroup;
+			children = (
+				3FA854FB1D3E79754081D77C /* EditorController.swift */,
+				D5440E75E741BF35502C1555 /* EditorEnvironment.swift */,
+				31BD5C9D8A8F0A40CA816917 /* EditorResources.swift */,
+				9331A8C9BFE2CC507FD834AB /* EditorSchemeHandler.swift */,
+				06782DA0E57058F860832AC0 /* EditorView.swift */,
+			);
+			path = Editor;
+			sourceTree = "<group>";
+		};
+		AAE1D67D1320C8160D9D38F7 /* Sync */ = {
+			isa = PBXGroup;
+			children = (
+				A9C75FA5BF78B26E2FA74DCC /* DirectoryWatcher.swift */,
+				631CDE514FD5685AA2F11706 /* UbiquitousKeyValues.swift */,
+				D727E78182AFEF4DCF10A7B4 /* UbiquityDownloadMonitor.swift */,
+			);
+			path = Sync;
+			sourceTree = "<group>";
+		};
+		B0325F376A7940C0FA9D30BF /* App */ = {
+			isa = PBXGroup;
+			children = (
+				071318BC6A8367D045452B6C /* AppModel.swift */,
+				EA5E2945F16725B6812B14E8 /* StickyApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		CABE34198B00E3D6CA46631D /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				1C0E7278CA51EE4A2BD869FB /* StickyApp */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0C086C88F995C6B4B6E09904 /* DevSticky-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1711504C3076222B81A390C1 /* Build configuration list for PBXNativeTarget "DevSticky-iOS" */;
+			buildPhases = (
+				7617DDEE51A0840E3C23FBEA /* Sources */,
+				0429DC3148F5769CC95FAAF8 /* Resources */,
+				F4A2B8BBAAA01B62472AFF1F /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "DevSticky-iOS";
+			packageProductDependencies = (
+				9B0CA6FE8ABE50DAF5BE7395 /* StickyCore */,
+				0D1AC52DF1002EF5F28869CB /* StickySession */,
+				0EF89815871920D7807FDCBB /* DevStyleKit */,
+			);
+			productName = "DevSticky-iOS";
+			productReference = 7F2EC5696BD6F05069606BC5 /* DevSticky-iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5729A372023DDE191D2539B4 /* DevSticky */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AEE5A291C8765BC9FF8ECC1B /* Build configuration list for PBXNativeTarget "DevSticky" */;
+			buildPhases = (
+				4EB62ECC405BDE06B4156451 /* Sources */,
+				200CD878FBFF00CCA0B26FAE /* Resources */,
+				4F66FE1AA423DE2CCDA83C78 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DevSticky;
+			packageProductDependencies = (
+				F95F9182624A3BDF79466A38 /* StickyCore */,
+				43146AE23C7ABD692A4F6353 /* StickySession */,
+				D9588E59545709E061D336E5 /* DevStyleKit */,
+			);
+			productName = DevSticky;
+			productReference = 494B6ABDD63784C199CC2226 /* DevSticky.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A16F8F9DD5912EFF8950AFE4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					0C086C88F995C6B4B6E09904 = {
+						DevelopmentTeam = PWGXN26URQ;
+						ProvisioningStyle = Automatic;
+					};
+					5729A372023DDE191D2539B4 = {
+						DevelopmentTeam = PWGXN26URQ;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 7901D6490C18012DB71718FF /* Build configuration list for PBXProject "DevSticky" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 68B622EFD0924D81B445217C;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E944F82D525C085FC5BA9A59 /* XCRemoteSwiftPackageReference "devstyle" */,
+				2923A2E95A77D9C95E3B3A1A /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5434436859ED8FA2269CABFE /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5729A372023DDE191D2539B4 /* DevSticky */,
+				0C086C88F995C6B4B6E09904 /* DevSticky-iOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0429DC3148F5769CC95FAAF8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA2CCCC785E5568187E02843 /* Editor in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		200CD878FBFF00CCA0B26FAE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6DDA1F55118982068940ACA1 /* Editor in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4EB62ECC405BDE06B4156451 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1DC27541F9596DA87597E0A5 /* AppModel.swift in Sources */,
+				EA3166E4128606C6EB859CB0 /* ConflictBanner.swift in Sources */,
+				0B86E98FE3A7796D4C29C547 /* DirectoryWatcher.swift in Sources */,
+				CF62FB4850F700B8F1A8B4FB /* EditorController.swift in Sources */,
+				2BA4140DE4F8BC856F9599A9 /* EditorEnvironment.swift in Sources */,
+				88346C479D1C5A64D4D400CC /* EditorResources.swift in Sources */,
+				76F97EBEEF574EE1136D01BA /* EditorSchemeHandler.swift in Sources */,
+				A140A7EBF8DDDAB9B3547CBB /* EditorView.swift in Sources */,
+				853C20E7656020D374E519D9 /* HotKey.swift in Sources */,
+				8F0C4DF2F2070F7E4CC37BEB /* IOSRootView.swift in Sources */,
+				CF45AE8C9E897D5570F6249D /* MacAppDelegate.swift in Sources */,
+				098A2A73BF81620AD212EAB4 /* MacCommands.swift in Sources */,
+				DEF5C20DA2D1FA4084FC4F03 /* NoteCSSEditor.swift in Sources */,
+				7E1A5E17D8D9C27533B5DC96 /* NoteColor+UI.swift in Sources */,
+				AEE102F6B45AC1DD0212F677 /* SettingsView.swift in Sources */,
+				74D78187C4D91D6FA3359415 /* StickyApp.swift in Sources */,
+				B58FD56AFFF5F8EDBB44E33D /* StickyPanel.swift in Sources */,
+				51C2FB7C7CA6CF29E003E78E /* StickyWindowController.swift in Sources */,
+				12E461183DEB520709393991 /* StickyWindowManager.swift in Sources */,
+				F5A3300E75E9EA17535168C8 /* StyleController.swift in Sources */,
+				6BC12349597B85F910071CAE /* UbiquitousKeyValues.swift in Sources */,
+				9C555C236C981BC6C2A78E51 /* UbiquityDownloadMonitor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7617DDEE51A0840E3C23FBEA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				15F595349E995FD9C6B55171 /* AppModel.swift in Sources */,
+				8653A29379D3FC1D918513FA /* ConflictBanner.swift in Sources */,
+				2C0F10C368D9A69D48A5DD9F /* DirectoryWatcher.swift in Sources */,
+				1963EECACCE02A552220FF37 /* EditorController.swift in Sources */,
+				7B29FCF697CE0AC615294505 /* EditorEnvironment.swift in Sources */,
+				33D071D8FA26C66B08593B8F /* EditorResources.swift in Sources */,
+				EF947DFA70E2066617F0E9C4 /* EditorSchemeHandler.swift in Sources */,
+				23C63DC59F8DE288376C0FD0 /* EditorView.swift in Sources */,
+				5DA8A08C85418CB32878C434 /* IOSRootView.swift in Sources */,
+				7398F4ED9ED3C2E71965B593 /* NoteCSSEditor.swift in Sources */,
+				5BF196234C9D207FD3B71905 /* NoteColor+UI.swift in Sources */,
+				FB8FA10D00AF444555808E32 /* SettingsView.swift in Sources */,
+				8AC411B83B49E4FF1820AFB3 /* StickyApp.swift in Sources */,
+				C4B3E1158FF7AA5D3E72FAF0 /* StyleController.swift in Sources */,
+				35D3E1762850B9781A436ECF /* UbiquitousKeyValues.swift in Sources */,
+				8647E986DB6A5D2F266E053B /* UbiquityDownloadMonitor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		42B10F52DF6B720797421931 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "DevSticky-iOS.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "dev-sticky";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Josh Glazer";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jsglazer.devsticky;
+				PRODUCT_NAME = DevSticky;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		62A77736647F5C44D505AC74 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = PWGXN26URQ;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		97C46ABD1CA5E05F887E20F6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "DevSticky-iOS.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "dev-sticky";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Josh Glazer";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jsglazer.devsticky;
+				PRODUCT_NAME = DevSticky;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AE9FD57A07B24FCEC0E24192 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = PWGXN26URQ;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		E1C9D42BF8CCD01E6E4CC742 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = DevSticky.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "dev-sticky";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Josh Glazer";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jsglazer.devsticky;
+				PRODUCT_NAME = DevSticky;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		ECC2D4C5C1FB8D0B61F3A1AD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = DevSticky.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "dev-sticky";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Josh Glazer";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jsglazer.devsticky;
+				PRODUCT_NAME = DevSticky;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1711504C3076222B81A390C1 /* Build configuration list for PBXNativeTarget "DevSticky-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				97C46ABD1CA5E05F887E20F6 /* Debug */,
+				42B10F52DF6B720797421931 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7901D6490C18012DB71718FF /* Build configuration list for PBXProject "DevSticky" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AE9FD57A07B24FCEC0E24192 /* Debug */,
+				62A77736647F5C44D505AC74 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AEE5A291C8765BC9FF8ECC1B /* Build configuration list for PBXNativeTarget "DevSticky" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1C9D42BF8CCD01E6E4CC742 /* Debug */,
+				ECC2D4C5C1FB8D0B61F3A1AD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		2923A2E95A77D9C95E3B3A1A /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		E944F82D525C085FC5BA9A59 /* XCRemoteSwiftPackageReference "devstyle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/jsglazer/devstyle";
+			requirement = {
+				kind = exactVersion;
+				version = 1.0.6;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0D1AC52DF1002EF5F28869CB /* StickySession */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = StickySession;
+		};
+		0EF89815871920D7807FDCBB /* DevStyleKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E944F82D525C085FC5BA9A59 /* XCRemoteSwiftPackageReference "devstyle" */;
+			productName = DevStyleKit;
+		};
+		43146AE23C7ABD692A4F6353 /* StickySession */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = StickySession;
+		};
+		9B0CA6FE8ABE50DAF5BE7395 /* StickyCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = StickyCore;
+		};
+		D9588E59545709E061D336E5 /* DevStyleKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E944F82D525C085FC5BA9A59 /* XCRemoteSwiftPackageReference "devstyle" */;
+			productName = DevStyleKit;
+		};
+		F95F9182624A3BDF79466A38 /* StickyCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = StickyCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A16F8F9DD5912EFF8950AFE4 /* Project object */;
+}

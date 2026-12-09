@@ -1,0 +1,16 @@
+NewBuild/
+.DS_Store
+CLAUDE.md
+GEMINI.md
+
+# Swift / SwiftPM / Xcode build output
+.build/
+.swiftpm/
+build/
+DerivedData/
+build_log.txt
+xcuserdata/
+*.xcuserstate
+
+# editor-src dependencies (the built bundle in Sources/StickyApp/Resources/Editor is committed)
+node_modules/

@@ -1,0 +1,76 @@
+/* dev-sticky editor defaults. Everything lives in @layer app-base so a DevStyle profile
+   (ds-profile), global CSS (user-global) and per-note CSS (user-note) all override it. */
+@import url("katex/katex.min.css") layer(app-base);
+
+@layer app-base {
+  :root {
+    color-scheme: light dark;
+    /* Note tints. A note's colour is mixed into the profile's editor background, so stickies keep
+       their colour while following the DevStyle profile's light or dark look. */
+    --sticky-tint: transparent;
+    --sticky-tint-amount: 38%;
+  }
+  :root[data-note-color="yellow"] { --sticky-tint: #f7d749; }
+  :root[data-note-color="blue"] { --sticky-tint: #7fb2f0; }
+  :root[data-note-color="green"] { --sticky-tint: #8fd18a; }
+  :root[data-note-color="pink"] { --sticky-tint: #f29bc0; }
+  :root[data-note-color="purple"] { --sticky-tint: #b99af0; }
+  :root[data-note-color="orange"] { --sticky-tint: #f5ab5e; }
+  :root[data-note-color="gray"] { --sticky-tint: #a8a8a8; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: color-mix(in srgb, var(--sticky-tint) var(--sticky-tint-amount), var(--ds-editor-bg, Canvas));
+    color: var(--ds-editor-fg, CanvasText);
+    font-family: var(--ds-prose-font, -apple-system, system-ui, sans-serif);
+    font-size: var(--ds-prose-size, 14px);
+    line-height: var(--ds-prose-line-height, 1.45);
+    -webkit-text-size-adjust: 100%;
+  }
+  #editor { height: 100%; }
+  .cm-editor { height: 100%; background: transparent; }
+  .cm-editor.cm-focused { outline: none; }
+  .cm-scroller { font-family: inherit; line-height: inherit; overflow-x: hidden; }
+  .cm-content { padding: 8px 10px 24px; caret-color: var(--ds-cursor, currentColor); }
+  .cm-line { padding: 0; }
+  .cm-cursor { border-left-color: var(--ds-cursor, currentColor); }
+  .cm-selectionBackground, .cm-focused .cm-selectionBackground { background: var(--ds-selection, Highlight) !important; }
+
+  .cm-sticky-h { font-family: var(--ds-heading-font, inherit); font-weight: 650; color: var(--ds-syn-heading, inherit); }
+  .cm-sticky-h1 { font-size: 1.45em; color: var(--ds-syn-heading-1, var(--ds-syn-heading, inherit)); }
+  .cm-sticky-h2 { font-size: 1.25em; color: var(--ds-syn-heading-2, var(--ds-syn-heading, inherit)); }
+  .cm-sticky-h3 { font-size: 1.12em; color: var(--ds-syn-heading-3, var(--ds-syn-heading, inherit)); }
+  .cm-sticky-h4, .cm-sticky-h5, .cm-sticky-h6 { font-size: 1em; }
+  .cm-sticky-em { font-style: italic; }
+  .cm-sticky-strong { font-weight: 700; }
+  .cm-sticky-strike { text-decoration: line-through; }
+  .cm-sticky-code, .cm-sticky-codeblock {
+    font-family: var(--ds-mono-font, ui-monospace, monospace);
+    font-size: 0.92em;
+    color: var(--ds-syn-code, inherit);
+  }
+  .cm-sticky-code { background: color-mix(in srgb, var(--ds-editor-fg, CanvasText) 8%, transparent); border-radius: var(--ds-radius-small, 3px); }
+  .cm-sticky-codeblock { background: color-mix(in srgb, var(--ds-editor-fg, CanvasText) 6%, transparent); }
+  .cm-sticky-link { color: var(--ds-link, LinkText); text-decoration: underline; cursor: pointer; }
+  .cm-sticky-link-src { color: var(--ds-syn-link, var(--ds-link, LinkText)); }
+  .cm-sticky-quote { border-left: 3px solid var(--ds-syn-quote, var(--ds-border, GrayText)); padding-left: 8px !important; color: var(--ds-syn-quote, inherit); }
+  .cm-sticky-bullet { display: inline-block; min-width: 0.9em; color: var(--ds-muted, inherit); }
+  .cm-sticky-listmark, .cm-sticky-taskmark { color: var(--ds-muted, inherit); }
+  .cm-sticky-task { margin: 0 0.35em 0 0; vertical-align: -0.1em; cursor: pointer; }
+  .cm-sticky-math-src { font-family: var(--ds-mono-font, ui-monospace, monospace); color: var(--ds-syn-math, inherit); }
+
+  /* Long inline formulas scroll inside their own box instead of widening the sticky (D3). */
+  .cm-sticky-math {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+    padding: 1px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cm-sticky-math .katex { font-size: 1.05em; white-space: nowrap; }
+  .katex-error { color: var(--ds-error, #cc0000); }
+}

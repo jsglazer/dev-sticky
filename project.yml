@@ -1,0 +1,106 @@
+# XcodeGen spec: the source of truth for DevSticky.xcodeproj (decision D14). Regenerate with
+#   xcodegen generate
+# Both apps compile Sources/StickyApp and link the StickyCore and StickySession libraries from this
+# package. The editor page (Sources/StickyApp/Resources/Editor) is copied as a folder; it is built by
+# editor-src (`npm run build`) and committed, so Xcode never runs npm.
+name: DevSticky
+options:
+  bundleIdPrefix: com.jsglazer
+  deploymentTarget:
+    macOS: "14.0"
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: "PWGXN26URQ"
+    SWIFT_VERSION: "6.0"
+
+packages:
+  DevStickyKit:
+    path: .
+  DevStyleKit:
+    url: https://github.com/jsglazer/devstyle
+    exactVersion: 1.0.6
+
+targets:
+  DevSticky:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: Sources/StickyApp
+        excludes:
+          - "Resources/**"
+      - path: Sources/StickyApp/Resources/Editor
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: DevStickyKit
+        product: StickyCore
+      - package: DevStickyKit
+        product: StickySession
+      - package: DevStyleKit
+        product: DevStyleKit
+      - sdk: Carbon.framework
+    settings:
+      base:
+        PRODUCT_NAME: DevSticky
+        PRODUCT_BUNDLE_IDENTIFIER: com.jsglazer.devsticky
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: dev-sticky
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Josh Glazer"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: DevSticky.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        SWIFT_VERSION: "6.0"
+        COMBINE_HIDPI_IMAGES: YES
+
+  DevSticky-iOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources/StickyApp
+        excludes:
+          - "Resources/**"
+          - "macOS/**"
+      - path: Sources/StickyApp/Resources/Editor
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: DevStickyKit
+        product: StickyCore
+      - package: DevStickyKit
+        product: StickySession
+      - package: DevStyleKit
+        product: DevStyleKit
+    settings:
+      base:
+        PRODUCT_NAME: DevSticky
+        PRODUCT_BUNDLE_IDENTIFIER: com.jsglazer.devsticky
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: dev-sticky
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Josh Glazer"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: DevSticky-iOS.entitlements
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+
+schemes:
+  DevSticky:
+    build:
+      targets:
+        DevSticky: all
+  DevSticky-iOS:
+    build:
+      targets:
+        DevSticky-iOS: all

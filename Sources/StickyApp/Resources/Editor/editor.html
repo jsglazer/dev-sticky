@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Cascade order (decision D10). Swift injects ds-profile, user-global and user-note sheets, each in its own <style>. -->
+<style id="devstyle-order">@layer app-base, ds-profile, app-override, user-global, user-note;</style>
+<link rel="stylesheet" href="app-base.css">
+</head>
+<body>
+<div id="editor"></div>
+<script src="editor.bundle.js"></script>
+</body>
+</html>
