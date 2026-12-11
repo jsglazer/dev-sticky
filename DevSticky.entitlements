@@ -25,5 +25,8 @@
 	</array>
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
+	<!-- WKWebView's helper processes cannot launch in a sandboxed app without this, even though the editor only loads bundled files. Remote loads stay blocked by the page's CSP and the content rule list (D11). -->
+	<key>com.apple.security.network.client</key>
+	<true/>
 </dict>
 </plist>
