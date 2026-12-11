@@ -118,3 +118,38 @@ struct LayoutStateTests {
         #expect(decoded.notes.keys.sorted() == ["a.md"])
     }
 }
+
+@Suite("Collapse and expand geometry")
+struct CollapseGeometryTests {
+    @Test("collapsing keeps the width and pins the title bar to the top edge")
+    func collapseKeepsWidth() {
+        let expanded = Rect(x: 100, y: 300, width: 260, height: 240)
+        let bar = WindowGeometry.collapsedFrame(expanded: expanded, titleHeight: 22)
+        #expect(bar == Rect(x: 100, y: 518, width: 260, height: 22))
+        #expect(bar.maxY == expanded.maxY)
+    }
+
+    @Test("a collapsed bar is never narrower than the minimum, so it stays visible")
+    func collapseNeverZeroWidth() {
+        let degenerate = Rect(x: 697, y: 1278, width: 0, height: 240)
+        let bar = WindowGeometry.collapsedFrame(expanded: degenerate, titleHeight: 22)
+        #expect(bar.width == WindowGeometry.minimumSize.width)
+    }
+
+    @Test("expanding restores the saved size hanging down from the bar")
+    func expandRestoresSize() {
+        let expanded = Rect(x: 100, y: 300, width: 260, height: 240)
+        let movedBar = Rect(x: 400, y: 600, width: 260, height: 22)
+        let frame = WindowGeometry.expandedFrame(bar: movedBar, expanded: expanded)
+        #expect(frame == Rect(x: 400, y: 382, width: 260, height: 240))
+    }
+
+    @Test("expanding a zero-width saved frame comes back at least the minimum size")
+    func expandRepairsDegenerate() {
+        let bar = Rect(x: 419, y: 1658, width: 0, height: 22)
+        let frame = WindowGeometry.expandedFrame(bar: bar, expanded: Rect(x: 419, y: 1108, width: 0, height: 572))
+        #expect(frame.width == WindowGeometry.minimumSize.width)
+        #expect(frame.height == 572)
+        #expect(frame.maxY == bar.maxY)
+    }
+}

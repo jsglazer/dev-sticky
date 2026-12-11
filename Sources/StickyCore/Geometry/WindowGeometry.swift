@@ -47,6 +47,21 @@ public enum WindowGeometry {
         return Rect(x: x, y: y, width: width, height: height)
     }
 
+    /// A collapsed sticky: just its title bar, pinned to the expanded frame's top edge. The width
+    /// never drops below the minimum, so the bar always stays visible and can be expanded again.
+    public static func collapsedFrame(expanded: Rect, titleHeight: Double) -> Rect {
+        let width = max(expanded.width, minimumSize.width)
+        return Rect(x: expanded.x, y: expanded.maxY - titleHeight, width: width, height: titleHeight)
+    }
+
+    /// The frame a collapsed bar expands back to: the saved expanded size (at least the minimum),
+    /// hanging down from where the bar is now.
+    public static func expandedFrame(bar: Rect, expanded: Rect) -> Rect {
+        let width = max(expanded.width, minimumSize.width)
+        let height = max(expanded.height, minimumSize.height)
+        return Rect(x: bar.x, y: bar.maxY - height, width: width, height: height)
+    }
+
     static func bestScreen(for frame: Rect, screens: [Rect]) -> Rect? {
         var best: (screen: Rect, area: Double)?
         for screen in screens {

@@ -44,7 +44,17 @@ final class StickyWindowController: NSWindowController, NSWindowDelegate {
         } colorChanged: { [weak self] in
             self?.applyColor()
         }
-        panel.contentView = NSHostingView(rootView: content.devStyle(model.style.devStyle))
+        // The controller owns the window's size, never SwiftUI. A hosting view that is the window's
+        // own contentView resizes a non-resizable window to its content's fitting size; collapsed,
+        // that content (a bare Spacer) fits in 0 x 0, so the sticky shrank to zero width, vanished
+        // and could not be expanded. Hosting it inside a plain autoresizing container stops that.
+        let host = NSHostingView(rootView: content.devStyle(model.style.devStyle))
+        host.sizingOptions = []
+        let container = NSView(frame: NSRect(origin: .zero, size: panel.contentLayoutRect.size))
+        host.frame = container.bounds
+        host.autoresizingMask = [.width, .height]
+        container.addSubview(host)
+        panel.contentView = container
         panel.title = editor.session.title
         applyOptions()
         applyColor()
@@ -117,7 +127,7 @@ final class StickyWindowController: NSWindowController, NSWindowDelegate {
             if state.isCollapsed == false { expandedFrame = window.frame }
             editor.requestFlush()
             let titleHeight = window.frame.height - window.contentLayoutRect.height
-            let frame = NSRect(x: expandedFrame.minX, y: expandedFrame.maxY - titleHeight, width: expandedFrame.width, height: titleHeight)
+            let frame = NSRect(WindowGeometry.collapsedFrame(expanded: Rect(expandedFrame), titleHeight: titleHeight))
             state.isCollapsed = true
             window.styleMask.remove(.resizable)
             window.minSize = NSSize(width: WindowGeometry.minimumSize.width, height: titleHeight)
@@ -127,8 +137,7 @@ final class StickyWindowController: NSWindowController, NSWindowDelegate {
             state.isCollapsed = false
             window.styleMask.insert(.resizable)
             window.minSize = NSSize(width: WindowGeometry.minimumSize.width, height: WindowGeometry.minimumSize.height)
-            let current = window.frame
-            let frame = NSRect(x: current.minX, y: current.maxY - expandedFrame.height, width: current.width, height: expandedFrame.height)
+            let frame = NSRect(WindowGeometry.expandedFrame(bar: Rect(window.frame), expanded: Rect(expandedFrame)))
             window.setFrame(frame, display: true, animate: animate)
             _ = editor.attach()
         }
@@ -159,9 +168,11 @@ final class StickyWindowController: NSWindowController, NSWindowDelegate {
         guard let window else { return }
         var frame = window.frame
         if state.isCollapsed {
-            frame = NSRect(x: frame.minX, y: frame.maxY - expandedFrame.height, width: frame.width, height: expandedFrame.height)
+            frame = NSRect(WindowGeometry.expandedFrame(bar: Rect(frame), expanded: Rect(expandedFrame)))
             expandedFrame = frame
         }
+        // Never persist a degenerate frame (earlier builds saved width 0 for collapsed stickies).
+        guard frame.width >= WindowGeometry.minimumSize.width, frame.height >= WindowGeometry.minimumSize.height else { return }
         layout.update(id) { $0.frame = Rect(frame) }
     }
 }
