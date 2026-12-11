@@ -11,7 +11,7 @@ Each sticky is a small note you write in Markdown and edit in place, as in Obsid
 - **Inline math** with KaTeX. Long formulas scroll within their own box instead of widening the sticky.
 - **iCloud sync with offline editing.** Each note is a Markdown file in the app's iCloud container. An edit from another device merges into an open sticky on its own when it can. When it can't, the sticky asks whether to keep yours, theirs or both. Deleted notes go to the Trash on the Mac, or to a hidden `.Recently Deleted` folder (kept 30 days) on iOS.
 - **CSS styling**, in this cascade order: the DevStyle profile (with "Follow shared style" on the Mac), then your global CSS, then each note's own CSS. The global style syncs to iPhone and iPad.
-- **Extras on the Mac:** a menu-bar item with New Sticky, Show/Hide All and the note list; File ▸ New Sticky (⌘N); Window ▸ Show/Hide All Stickies (⇧⌘H); and a global New Sticky hotkey, **⌃⌥⌘N**, which works from any app and needs no Accessibility permission.
+- **Extras on the Mac:** every sticky opens at launch; a Stickies menu lists all your notes; a menu-bar item with New Sticky, Show/Hide All and the note list; File ▸ New Sticky (⌘N); Window ▸ Show/Hide All Stickies (⇧⌘H); and a global New Sticky hotkey, **⌃⌥⌘N**, which works from any app and needs no Accessibility permission.
 
 ## The inline-math `$` rule
 

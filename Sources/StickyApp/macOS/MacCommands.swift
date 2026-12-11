@@ -2,8 +2,9 @@
 import StickyCore
 import SwiftUI
 
-/// File ▸ New Sticky, the Note menu (acts on the key sticky) and Window ▸ Show/Hide All Stickies.
+/// File ▸ New Sticky, the Note menu (acts on the key sticky), the Stickies menu (every note) and Window ▸ Show/Hide All Stickies.
 struct StickyCommands: Commands {
+    let model: AppModel
     let windows: StickyWindowManager
 
     var body: some Commands {
@@ -28,9 +29,31 @@ struct StickyCommands: Commands {
             Button("Delete Note") { windows.deleteKeySticky() }
                 .keyboardShortcut(.delete, modifiers: [.command])
         }
+        CommandMenu("Stickies") {
+            NoteListItems(model: model, windows: windows)
+        }
         CommandGroup(after: .windowArrangement) {
             Button("Show/Hide All Stickies") { windows.toggleAll() }
                 .keyboardShortcut("h", modifiers: [.command, .shift])
+        }
+    }
+}
+
+/// Every note by title, with a dot on the open ones; choosing one opens its sticky or brings it to the
+/// front. A View (not inline in the Commands) so the menus follow the library as notes change.
+struct NoteListItems: View {
+    let model: AppModel
+    let windows: StickyWindowManager
+
+    var body: some View {
+        if model.library.notes.isEmpty { Text("No Stickies") }
+        ForEach(model.library.notes.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }) { note in
+            Button {
+                NSApp.activate(ignoringOtherApps: true)
+                windows.open(note.id)
+            } label: {
+                Text(windows.openIDs.contains(note.id) ? "● \(note.title)" : note.title)
+            }
         }
     }
 }
@@ -44,14 +67,7 @@ struct MenuBarContent: View {
         Button("New Sticky") { windows.newSticky() }
         Button(windows.isHidingAll ? "Show All Stickies" : "Hide All Stickies") { windows.toggleAll() }
         Divider()
-        ForEach(model.library.notes) { note in
-            Button {
-                NSApp.activate(ignoringOtherApps: true)
-                windows.open(note.id)
-            } label: {
-                Text(windows.openIDs.contains(note.id) ? "● \(note.title)" : note.title)
-            }
-        }
+        NoteListItems(model: model, windows: windows)
         Divider()
         SettingsLink { Text("Settings…") }
         Button("Quit dev-sticky") { NSApp.terminate(nil) }

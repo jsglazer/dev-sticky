@@ -25,7 +25,7 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
         Task {
             await model.start()
             windows.restore()
-            if model.library.notes.isEmpty { windows.newSticky() }
+            if model.library.notes.isEmpty, model.library.pending.isEmpty { windows.newSticky() }
         }
     }
 

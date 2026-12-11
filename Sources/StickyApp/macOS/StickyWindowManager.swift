@@ -17,6 +17,8 @@ final class StickyWindowManager {
     /// The sticky the Note menu acts on.
     private(set) var keyStickyID: NoteID?
     private(set) var openIDs: Set<NoteID> = []
+    /// Notes iCloud was still downloading at launch; each opens when its file arrives.
+    @ObservationIgnored private var awaitingDownload: Set<NoteID> = []
 
     init(model: AppModel, layout: LayoutStore) {
         self.model = model
@@ -27,16 +29,23 @@ final class StickyWindowManager {
         model.onConflicts = { [weak self] ids in
             for id in ids { self?.open(id, focus: false) }
         }
+        model.onRefreshed = { [weak self] in self?.openDownloaded() }
     }
 
-    /// Opens every note that was open last time, and every note this Mac has no layout for yet
-    /// (new notes from other devices appear as stickies).
+    /// Opens every note at launch, including ones closed last time. Notes still downloading from iCloud
+    /// open as they arrive, and keep their saved layout until then.
     func restore() {
         let ids = model.library.notes.map(\.id)
-        layout.prune(keeping: Set(ids))
-        for id in ids where layout.layout(for: id)?.isOpen ?? true {
-            open(id, focus: false)
-        }
+        awaitingDownload = model.library.pending.subtracting(ids)
+        layout.prune(keeping: awaitingDownload.union(ids))
+        for id in ids { open(id, focus: false) }
+    }
+
+    private func openDownloaded() {
+        guard awaitingDownload.isEmpty == false else { return }
+        let arrived = awaitingDownload.intersection(model.library.notes.map(\.id))
+        awaitingDownload.subtract(arrived)
+        for id in arrived.sorted() { open(id, focus: false) }
     }
 
     // MARK: - Opening

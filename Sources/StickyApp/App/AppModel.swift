@@ -30,6 +30,8 @@ final class AppModel {
 
     /// Notes whose files disappeared (deleted on another device) and had nothing unsaved.
     @ObservationIgnored var onNotesRemoved: (([NoteID]) -> Void)?
+    /// The folder was re-read: notes may have appeared or finished downloading.
+    @ObservationIgnored var onRefreshed: (() -> Void)?
     /// Notes that now show a conflict banner.
     @ObservationIgnored var onConflicts: (([NoteID]) -> Void)?
 
@@ -122,6 +124,7 @@ final class AppModel {
         let found = library.scanConflicts()
         conflicted = Set(library.sessions.compactMap { $0.value.conflict == nil ? nil : $0.key })
         if found.isEmpty == false { onConflicts?(found) }
+        onRefreshed?()
     }
 
     /// Writes every open note now, from Swift state (quit, background). Never waits on JavaScript.

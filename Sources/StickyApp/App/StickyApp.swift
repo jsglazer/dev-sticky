@@ -14,7 +14,7 @@ struct StickyApp: App {
             SettingsView(model: delegate.model)
                 .devStyle(delegate.model.style.devStyle)
         }
-        .commands { StickyCommands(windows: delegate.windows) }
+        .commands { StickyCommands(model: delegate.model, windows: delegate.windows) }
     }
     #else
     @State private var model = AppModel.makeProduction()
