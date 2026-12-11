@@ -45,7 +45,7 @@ final class StickyWindowController: NSWindowController, NSWindowDelegate {
             self?.applyColor()
         }
         // The controller owns the window's size, never SwiftUI. A hosting view that is the window's
-        // own contentView resizes a non-resizable window to its content's fitting size; collapsed,
+        // own contentView can resize the window to its content's fitting size; collapsed,
         // that content (a bare Spacer) fits in 0 x 0, so the sticky shrank to zero width, vanished
         // and could not be expanded. Hosting it inside a plain autoresizing container stops that.
         let host = NSHostingView(rootView: content.devStyle(model.style.devStyle))
@@ -129,13 +129,16 @@ final class StickyWindowController: NSWindowController, NSWindowDelegate {
             let titleHeight = window.frame.height - window.contentLayoutRect.height
             let frame = NSRect(WindowGeometry.collapsedFrame(expanded: Rect(expandedFrame), titleHeight: titleHeight))
             state.isCollapsed = true
-            window.styleMask.remove(.resizable)
+            // Stay resizable: AppKit ignores a title-bar double-click (zoom) on a window that can't
+            // resize, so a collapsed bar could not be double-clicked open. Pin the height instead;
+            // the width can still be dragged.
             window.minSize = NSSize(width: WindowGeometry.minimumSize.width, height: titleHeight)
+            window.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: titleHeight)
             window.setFrame(frame, display: true, animate: animate)
             editor.detach()
         } else {
             state.isCollapsed = false
-            window.styleMask.insert(.resizable)
+            window.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
             window.minSize = NSSize(width: WindowGeometry.minimumSize.width, height: WindowGeometry.minimumSize.height)
             let frame = NSRect(WindowGeometry.expandedFrame(bar: Rect(window.frame), expanded: Rect(expandedFrame)))
             window.setFrame(frame, display: true, animate: animate)
