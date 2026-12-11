@@ -1,12 +1,14 @@
 # dev-sticky
 
+[![GitHub release](https://img.shields.io/github/v/release/jsglazer/dev-sticky?logo=github)](https://github.com/jsglazer/dev-sticky/releases) [![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/jsglazer/dev-sticky/blob/main/LICENSE) [![Made with Claude](https://img.shields.io/badge/Made_with-Claude-D97756?logo=anthropic)](https://claude.ai)
+
 Markdown stickies with inline math for macOS, iPhone and iPad, synced through iCloud.
 
 Each sticky is a small note you write in Markdown and edit in place, as in Obsidian's Live Preview: formatting and math render, and the source shows on the line or span you are editing. The look comes from CSS, either your shared [DevStyle](https://github.com/jsglazer/devstyle) profile or your own, with a global style and a style for each note.
 
 ## Features
 
-- **Native on Mac, iPhone and iPad.** On the Mac, each note is its own window with its own size, position and colour. You can float a sticky on top, make it translucent, or collapse it to its title bar (double-click the title bar). On iPhone and iPad, notes are a colour-tinted list with the same editor.
+- **Native on Mac, iPhone and iPad.** On the Mac, each note is its own window with its own size, position and colour. You can float a sticky on top, make it translucent, or collapse it to its title bar (double-click the title bar, or Note ▸ Collapse / Expand). A collapsed sticky stays on screen as a bar at its full width, and expanding it restores its saved size. On iPhone and iPad, notes are a colour-tinted list with the same editor.
 - **Live Preview Markdown.** Headings, bold, italic, strikethrough, inline code, links, bullet and numbered lists, task checkboxes you can click, and blockquotes all render. Fenced code blocks are styled. Tables, HTML, images and `$$` display math stay as plain source.
 - **Inline math** with KaTeX. Long formulas scroll within their own box instead of widening the sticky.
 - **iCloud sync with offline editing.** Each note is a Markdown file in the app's iCloud container. An edit from another device merges into an open sticky on its own when it can. When it can't, the sticky asks whether to keep yours, theirs or both. Deleted notes go to the Trash on the Mac, or to a hidden `.Recently Deleted` folder (kept 30 days) on iOS.
