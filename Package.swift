@@ -41,6 +41,7 @@ let package = Package(
                 "StickySession",
                 .product(name: "DevStyleKit", package: "devstyle")
             ],
+            exclude: ["Assets.xcassets"], // the app icon: only the Xcode apps use it
             resources: [
                 // The editor page, its bundle and KaTeX, copied with their folder structure.
                 .copy("Resources/Editor")

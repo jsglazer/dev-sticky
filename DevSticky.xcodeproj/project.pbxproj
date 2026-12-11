@@ -19,6 +19,7 @@
 		2C0F10C368D9A69D48A5DD9F /* DirectoryWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9C75FA5BF78B26E2FA74DCC /* DirectoryWatcher.swift */; };
 		33D071D8FA26C66B08593B8F /* EditorResources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31BD5C9D8A8F0A40CA816917 /* EditorResources.swift */; };
 		35D3E1762850B9781A436ECF /* UbiquitousKeyValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = 631CDE514FD5685AA2F11706 /* UbiquitousKeyValues.swift */; };
+		3ABCC2DF44E9D37230810D50 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5FDE740C6E8CFB68B0227D1F /* Assets.xcassets */; };
 		51C2FB7C7CA6CF29E003E78E /* StickyWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 318BF0A2ECE32E8EBE4E831D /* StickyWindowController.swift */; };
 		533B3CCF8E67B19C70233E2F /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3FBD232A913C9CF84F67A4B9 /* Carbon.framework */; };
 		5BF196234C9D207FD3B71905 /* NoteColor+UI.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA59300A9C5A6AA57390123F /* NoteColor+UI.swift */; };
@@ -46,6 +47,7 @@
 		C6D7BBE0CCB8BF299C53267B /* StickyCore in Frameworks */ = {isa = PBXBuildFile; productRef = F95F9182624A3BDF79466A38 /* StickyCore */; };
 		CF45AE8C9E897D5570F6249D /* MacAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD61917E925BCEC0057D3307 /* MacAppDelegate.swift */; };
 		CF62FB4850F700B8F1A8B4FB /* EditorController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA854FB1D3E79754081D77C /* EditorController.swift */; };
+		D91611C29A24FA52970FF39C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5FDE740C6E8CFB68B0227D1F /* Assets.xcassets */; };
 		DA2CCCC785E5568187E02843 /* Editor in Resources */ = {isa = PBXBuildFile; fileRef = F87A5E8356C18C19B87E4315 /* Editor */; };
 		DEF5C20DA2D1FA4084FC4F03 /* NoteCSSEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 267833A6BBF82858873DEABD /* NoteCSSEditor.swift */; };
 		E12A8D43022039909C931E28 /* StickySession in Frameworks */ = {isa = PBXBuildFile; productRef = 43146AE23C7ABD692A4F6353 /* StickySession */; };
@@ -69,6 +71,7 @@
 		494B6ABDD63784C199CC2226 /* DevSticky.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DevSticky.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4B6AFCC6F41D154C535B4B97 /* StickyPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickyPanel.swift; sourceTree = "<group>"; };
 		4DE589DC1CB3D297E69391F9 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		5FDE740C6E8CFB68B0227D1F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		631CDE514FD5685AA2F11706 /* UbiquitousKeyValues.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UbiquitousKeyValues.swift; sourceTree = "<group>"; };
 		740C4D087B07E45C1156596F /* StickyWindowManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickyWindowManager.swift; sourceTree = "<group>"; };
 		7AF59EA1AF5B24B235181071 /* HotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKey.swift; sourceTree = "<group>"; };
@@ -133,6 +136,7 @@
 				5A210B83ACA0243975D75D89 /* Style */,
 				AAE1D67D1320C8160D9D38F7 /* Sync */,
 				063F7FD1D8891973CDDFC9FF /* Views */,
+				5FDE740C6E8CFB68B0227D1F /* Assets.xcassets */,
 			);
 			path = StickyApp;
 			sourceTree = "<group>";
@@ -343,6 +347,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D91611C29A24FA52970FF39C /* Assets.xcassets in Resources */,
 				DA2CCCC785E5568187E02843 /* Editor in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -351,6 +356,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3ABCC2DF44E9D37230810D50 /* Assets.xcassets in Resources */,
 				6DDA1F55118982068940ACA1 /* Editor in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -444,6 +450,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -489,7 +496,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -530,6 +537,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -581,7 +589,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
