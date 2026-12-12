@@ -1,4 +1,4 @@
-// make-icon.swift: draws the dev-sticky app icon with CoreGraphics, in the style of PDF Markup's and DevTex's.
+// make-icon.swift: draws the dev-sticky app icon with CoreGraphics, in the style of DevPDF's and DevTex's.
 //
 //   swift scripts/make-icon.swift Sources/StickyApp/Assets.xcassets
 //
