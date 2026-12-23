@@ -89,7 +89,12 @@ final class StickyWindowManager {
         openIDs.remove(id)
         if keyStickyID == id { keyStickyID = nil }
         controller.window?.delegate = nil
-        model.closeEditor(id)
+        let title = model.library.sessions[id]?.title ?? ""
+        guard model.closeEditor(id) == false else { return }
+        let alert = NSAlert()
+        alert.messageText = "“\(title)” could not be saved."
+        alert.informativeText = "Its text is kept until you quit DevSticky. Open the sticky again to copy it or to try once more."
+        alert.runModal()
     }
 
     /// The note was deleted (here or on another device): close its window without touching layout.

@@ -3,7 +3,7 @@ import AppKit
 import StickySession
 
 /// macOS lifecycle. Quitting saves every open note synchronously from Swift state; nothing on that
-/// path calls into JavaScript (builder constraint).
+/// path waits on JavaScript (builder constraint).
 @MainActor
 final class MacAppDelegate: NSObject, NSApplicationDelegate {
     let model: AppModel
@@ -40,8 +40,17 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
-        model.saveAll() // synchronous, from Swift state
-        return .terminateNow
+        let unsaved = model.secureAll() // synchronous, from Swift state
+        guard unsaved.isEmpty == false else { return .terminateNow }
+        let alert = NSAlert()
+        alert.alertStyle = .critical
+        alert.messageText = unsaved.count == 1
+            ? "“\(unsaved[0])” could not be saved."
+            : "\(unsaved.count) stickies could not be saved."
+        alert.informativeText = "If you quit now, their latest changes are lost. The disk may be full, or the notes folder may be unavailable."
+        alert.addButton(withTitle: "Cancel")
+        alert.addButton(withTitle: "Quit Anyway").hasDestructiveAction = true
+        return alert.runModal() == .alertFirstButtonReturn ? .terminateCancel : .terminateNow
     }
 
     /// Catches changes the folder watcher cannot see (a file rewritten in place).

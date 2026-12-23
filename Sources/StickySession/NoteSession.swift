@@ -103,6 +103,19 @@ public final class NoteSession {
         timer.cancel()
         guard isDirty else { return true }
         guard conflict == nil else { return false }
+        return write()
+    }
+
+    /// Like `saveNow`, but also saves while an iCloud conflict version waits for an answer: that
+    /// version is kept apart by iCloud, so the note file can still take the local text. The banner
+    /// comes back when the note is opened again.
+    func saveForClosing() -> Bool {
+        if saveNow() { return true }
+        guard conflict?.versionToken != nil else { return false }
+        return write()
+    }
+
+    private func write() -> Bool {
         let text = document.serialized()
         do {
             try store.write(id, text: text, expected: baseText)

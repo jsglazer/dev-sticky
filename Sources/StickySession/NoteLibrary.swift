@@ -109,10 +109,34 @@ public final class NoteLibrary {
         return session
     }
 
-    /// Saves and forgets a session (its sticky closed). The note stays in the folder.
-    public func close(_ id: NoteID) {
-        sessions[id]?.saveNow()
+    /// Saves and forgets a session (its sticky closed). The note stays in the folder. Returns false
+    /// if the text could not be stored anywhere; the session then stays open and keeps it.
+    @discardableResult
+    public func close(_ id: NoteID) -> Bool {
+        guard secure(id) else { return false }
         sessions[id] = nil
+        return true
+    }
+
+    /// Stores the text of every open note, because the app is about to end. Returns the notes whose
+    /// text could not be stored.
+    public func secureAll() -> [NoteID] {
+        sessions.keys.sorted().filter { secure($0) == false }
+    }
+
+    /// Stores a note's text even while its conflict banner is unanswered: the local version becomes a
+    /// new note and this one takes the other version, so both are kept, as with Keep Both.
+    private func secure(_ id: NoteID) -> Bool {
+        guard let session = sessions[id], session.saveForClosing() == false else { return true }
+        guard session.conflict != nil else { return false }
+        do {
+            try createNote(from: session.document)
+        } catch {
+            lastError = String(describing: error)
+            return false
+        }
+        session.resolveConflict(.keepTheirs)
+        return session.isDirty == false
     }
 
     /// Writes every open note now, synchronously from Swift state (quit, background).

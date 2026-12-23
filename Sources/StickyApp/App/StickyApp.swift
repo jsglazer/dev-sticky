@@ -28,8 +28,10 @@ struct StickyApp: App {
         }
         .onChange(of: scenePhase) { _, phase in
             // going to the background saves every open note synchronously from Swift state;
-            // nothing here calls into JavaScript (builder constraint)
-            if phase != .active { model.saveAll() }
+            // nothing here waits on JavaScript (builder constraint)
+            if phase == .inactive { model.saveAll() }
+            // iOS may end a background app without notice, so an unanswered conflict is stored as well
+            if phase == .background { _ = model.secureAll() }
             if phase == .active { model.refresh() }
         }
     }

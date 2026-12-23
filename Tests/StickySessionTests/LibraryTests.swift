@@ -50,6 +50,70 @@ struct LibraryTests {
         #expect(try folder.read(b.rawValue).hasSuffix("\nB"))
     }
 
+    /// A note with unsaved text whose file was changed by another device in the same place.
+    private func makeConflict() throws -> (TempFolder, NoteLibrary, NoteID) {
+        let (folder, library) = make()
+        let id = try library.createNote(body: "one")
+        let session = try #require(library.session(for: id))
+        let original = try folder.read(id.rawValue)
+        session.editorChanged(body: "mine")
+        try folder.write(id.rawValue, original.replacingOccurrences(of: "one", with: "theirs"))
+        library.refresh()
+        #expect(session.conflict != nil)
+        return (folder, library, id)
+    }
+
+    private func bodies(_ folder: TempFolder) throws -> [String] {
+        try FileManager.default.contentsOfDirectory(atPath: folder.url.path)
+            .filter { $0.hasSuffix(".md") }.map { NoteDocument.parse(try folder.read($0)).body }.sorted()
+    }
+
+    @Test("closing during a conflict keeps both versions")
+    func closeDuringConflict() throws {
+        let (folder, library, id) = try makeConflict()
+        #expect(library.close(id))
+        #expect(library.sessions[id] == nil)
+        #expect(try bodies(folder) == ["mine", "theirs"])
+        #expect(library.session(for: id)?.body == "theirs")
+    }
+
+    @Test("ending the app during a conflict keeps both versions, once")
+    func secureDuringConflict() throws {
+        let (folder, library, _) = try makeConflict()
+        #expect(library.saveAll() == false)
+        #expect(library.secureAll().isEmpty)
+        #expect(library.secureAll().isEmpty)
+        #expect(try bodies(folder) == ["mine", "theirs"])
+    }
+
+    @Test("closing during an iCloud conflict saves the local text and leaves the other version waiting")
+    func closeDuringCloudConflict() throws {
+        let (folder, library) = make()
+        let id = try library.createNote(body: "one")
+        let session = try #require(library.session(for: id))
+        session.receiveConflictVersion(NoteConflictVersion(token: "v1", text: "theirs", modifiedAt: .now, deviceName: "iPad"))
+        session.editorChanged(body: "mine")
+        #expect(session.saveNow() == false)
+        #expect(library.close(id))
+        #expect(try bodies(folder) == ["mine"])
+    }
+
+    @Test("text that cannot be stored stays in its session")
+    func closeWithoutDisk() throws {
+        let (folder, library, id) = try makeConflict()
+        let plain = try library.createNote(body: "two")
+        library.session(for: plain)?.editorChanged(body: "two, edited")
+        let files = FileManager.default
+        try files.setAttributes([.posixPermissions: 0o500], ofItemAtPath: folder.url.path)
+        defer { try? files.setAttributes([.posixPermissions: 0o700], ofItemAtPath: folder.url.path) }
+        #expect(library.close(id) == false)
+        #expect(library.session(for: id)?.body == "mine")
+        #expect(library.secureAll() == [id, plain].sorted())
+        try files.setAttributes([.posixPermissions: 0o700], ofItemAtPath: folder.url.path)
+        #expect(library.secureAll().isEmpty)
+        #expect(try bodies(folder) == ["mine", "theirs", "two, edited"])
+    }
+
     @Test("refresh hands changed files to open sessions")
     func refreshUpdatesSessions() throws {
         let (folder, library) = make()

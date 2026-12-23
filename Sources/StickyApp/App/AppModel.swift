@@ -146,11 +146,21 @@ final class AppModel {
         return editor
     }
 
-    /// The note's sticky closed: release its web view, save, and forget the session.
-    func closeEditor(_ id: NoteID) {
+    /// The note's sticky closed: release its web view, save, and forget the session. Returns false if
+    /// the text could not be stored; it stays in memory and shows again when the note is opened.
+    @discardableResult
+    func closeEditor(_ id: NoteID) -> Bool {
         editors[id]?.detach()
         editors[id] = nil
-        library.close(id)
+        let isStored = library.close(id)
+        if library.sessions[id]?.conflict == nil { conflicted.remove(id) }
+        return isStored
+    }
+
+    /// Stores every open note before the app ends, also those with an unanswered conflict. Returns the
+    /// titles of notes whose text could not be stored.
+    func secureAll() -> [String] {
+        library.secureAll().map { library.sessions[$0]?.title ?? "" }
     }
 
     private func refreshAllStyles() {
