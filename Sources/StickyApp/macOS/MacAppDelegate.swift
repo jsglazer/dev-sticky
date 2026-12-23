@@ -47,7 +47,8 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
         alert.messageText = unsaved.count == 1
             ? "“\(unsaved[0])” could not be saved."
             : "\(unsaved.count) stickies could not be saved."
-        alert.informativeText = "If you quit now, their latest changes are lost. The disk may be full, or the notes folder may be unavailable."
+        alert.informativeText = "If you quit now, their latest changes are lost. "
+            + "The disk may be full, or the notes folder may be unavailable."
         alert.addButton(withTitle: "Cancel")
         alert.addButton(withTitle: "Quit Anyway").hasDestructiveAction = true
         return alert.runModal() == .alertFirstButtonReturn ? .terminateCancel : .terminateNow
