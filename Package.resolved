@@ -1,13 +1,13 @@
 {
-  "originHash" : "758bf35e4e46b738feae8f58cfe11a5992dad6325dfa28915d9b4544af4ae3dd",
+  "originHash" : "dd754de7bd7ab06ff55e233135f7e0bcc5f6dfc6132b6e9669340c3f7b751354",
   "pins" : [
     {
       "identity" : "devstyle",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jsglazer/devstyle",
       "state" : {
-        "revision" : "7b077cd5797f01b6376e1c3475e46262cf229617",
-        "version" : "1.0.6"
+        "revision" : "ef07733d192161bc00748fb9d441e1463242969a",
+        "version" : "1.0.7"
       }
     }
   ],
