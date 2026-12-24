@@ -11,6 +11,7 @@ import SwiftUI
 @Observable
 final class StickyWindowState {
     var isCollapsed = false
+    var color = NoteColor.default
 }
 
 /// One sticky window per open note (decision D15). Hosts SwiftUI + the note's web view, applies the
@@ -24,6 +25,7 @@ final class StickyWindowController: NSWindowController, NSWindowDelegate {
     private let editor: EditorController
     private let state = StickyWindowState()
     private var expandedFrame: NSRect
+    private var appearanceWatch: NSKeyValueObservation?
     var onClose: ((NoteID) -> Void)?
     var onBecomeKey: ((NoteID) -> Void)?
 
@@ -56,8 +58,16 @@ final class StickyWindowController: NSWindowController, NSWindowDelegate {
         container.addSubview(host)
         panel.contentView = container
         panel.title = editor.session.title
+        let dot = NSTitlebarAccessoryViewController()
+        dot.layoutAttribute = .trailing
+        dot.view = NSHostingView(rootView: NoteColorDot(state: state))
+        dot.view.frame.size = NSSize(width: 20, height: 16)
+        panel.addTitlebarAccessoryViewController(dot)
         applyOptions()
         applyColor()
+        appearanceWatch = NSApp.observe(\.effectiveAppearance) { [weak self] _, _ in
+            Task { @MainActor in self?.applyColor() }
+        }
         if layout.layout(for: id)?.isCollapsed == true { setCollapsed(true, animate: false) }
     }
 
@@ -109,15 +119,16 @@ final class StickyWindowController: NSWindowController, NSWindowDelegate {
         window?.alphaValue = options.alpha
     }
 
-    /// The window background (title bar) follows the note colour mixed into the profile background,
-    /// as the editor page does.
+    /// The title bar has the profile's background, as the editor page does, and light or dark text
+    /// to match it. The content keeps the system's appearance, which picks the profile.
     func applyColor() {
         guard let window else { return }
-        let dark = window.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-        let theme = model.style.theme(for: dark ? .dark : .light)
-        let base = theme.platformColor("editor-bg")
-        let tint = NSColor(editor.session.attributes.effectiveColor.tint)
-        window.backgroundColor = base.blended(withFraction: 0.38, of: tint) ?? base
+        let system = NSApp.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) ?? .aqua
+        let theme = model.style.theme(for: system == .darkAqua ? .dark : .light)
+        window.backgroundColor = theme.platformColor("editor-bg")
+        window.contentView?.appearance = NSAppearance(named: system)
+        window.appearance = NSAppearance(named: theme.hasDarkBackground ? .darkAqua : .aqua)
+        state.color = editor.session.attributes.effectiveColor
     }
 
     private func setCollapsed(_ collapsed: Bool, animate: Bool) {
@@ -155,8 +166,6 @@ final class StickyWindowController: NSWindowController, NSWindowDelegate {
     func windowDidResignKey(_ notification: Notification) {
         editor.requestFlush()
     }
-
-    func windowDidChangeEffectiveAppearance(_ notification: Notification) { applyColor() }
 
     func windowWillClose(_ notification: Notification) {
         layout.update(id) { $0.isOpen = false }
@@ -203,6 +212,22 @@ struct StickyContentView: View {
         .onAppear { titleChanged(session.title) }
         .onChange(of: session.title) { _, title in titleChanged(title) }
         .onChange(of: session.attributes.effectiveColor) { _, _ in colorChanged() }
+        .onChange(of: model.style.revision) { _, _ in colorChanged() }
+    }
+}
+
+/// The note's colour in the title bar, also on a collapsed sticky.
+struct NoteColorDot: View {
+    let state: StickyWindowState
+
+    var body: some View {
+        Circle()
+            .fill(state.color.tint)
+            .overlay(Circle().strokeBorder(.primary.opacity(0.35), lineWidth: 0.5))
+            .frame(width: 9, height: 9)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .help(state.color.displayName)
+            .accessibilityLabel("Note colour: \(state.color.displayName)")
     }
 }
 

@@ -1,4 +1,5 @@
 #if os(iOS)
+import DevStyleKit
 import StickyCore
 import StickySession
 import SwiftUI
@@ -77,7 +78,9 @@ struct NoteDetailView: View {
     let editor: EditorController
     let deleted: () -> Void
     @State private var editingCSS = false
+    @Environment(\.colorScheme) private var colorScheme
 
+    private var theme: DSTheme { model.style.theme(for: colorScheme == .dark ? .dark : .light) }
     private var session: NoteSession { editor.session }
 
     var body: some View {
@@ -89,7 +92,10 @@ struct NoteDetailView: View {
             }
             EditorView(controller: editor)
         }
-        .background(session.attributes.effectiveColor.tint.opacity(0.35).ignoresSafeArea())
+        .background(theme.color("editor-bg").ignoresSafeArea())
+        .toolbarBackground(theme.color("editor-bg"), for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
+        .toolbarColorScheme(theme.hasDarkBackground ? .dark : .light, for: .navigationBar)
         .navigationTitle(session.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

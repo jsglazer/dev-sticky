@@ -1,5 +1,5 @@
-/// A sticky's colour. Stored by name in the note's frontmatter; the editor page and the app shell
-/// map the name to a tint that is mixed into the active DevStyle profile's background.
+/// A sticky's colour. Stored by name in the note's frontmatter; the app shows it
+/// as a dot beside the note's title. The note's background is the DevStyle profile's.
 public enum NoteColor: String, CaseIterable, Sendable, Codable {
     case yellow, blue, green, pink, purple, orange, gray
 

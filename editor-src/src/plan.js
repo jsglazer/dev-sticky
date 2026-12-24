@@ -41,6 +41,17 @@ function withTrailingSpace(doc, to) {
   return c === 32 || c === 9 ? to + 1 : to;
 }
 
+/** The TeX of a math span, without the `>` marks of a quote that it runs through. */
+function mathSource(doc, node) {
+  let tex = "";
+  let pos = node.from + 1;
+  for (const mark of node.getChildren("QuoteMark")) {
+    tex += doc.slice(pos, mark.from);
+    pos = mark.to;
+  }
+  return tex + doc.slice(pos, node.to - 1);
+}
+
 /**
  * @param {string} doc
  * @param {import("@lezer/common").Tree} tree
@@ -135,7 +146,7 @@ export function planDecorations(doc, tree, selection) {
           if (touches(selection, from, to)) {
             items.push({ kind: "mark", from, to, cls: "cm-sticky-math-src" });
           } else {
-            items.push({ kind: "math", from, to, tex: doc.slice(from + 1, to - 1) });
+            items.push({ kind: "math", from, to, tex: mathSource(doc, node) });
           }
           return false;
         }

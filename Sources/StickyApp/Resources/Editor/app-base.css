@@ -5,10 +5,9 @@
 @layer app-base {
   :root {
     color-scheme: light dark;
-    /* Note tints. A note's colour is mixed into the profile's editor background, so stickies keep
-       their colour while following the DevStyle profile's light or dark look. */
+    /* The note's colour, for global and per-note CSS. The page itself shows the DevStyle profile's
+       own background; the app shows the colour as a dot in the title bar. */
     --sticky-tint: transparent;
-    --sticky-tint-amount: 38%;
   }
   :root[data-note-color="yellow"] { --sticky-tint: #f7d749; }
   :root[data-note-color="blue"] { --sticky-tint: #7fb2f0; }
@@ -22,7 +21,7 @@
     margin: 0;
     padding: 0;
     height: 100%;
-    background: color-mix(in srgb, var(--sticky-tint) var(--sticky-tint-amount), var(--ds-editor-bg, Canvas));
+    background: var(--ds-editor-bg, Canvas);
     color: var(--ds-editor-fg, CanvasText);
     font-family: var(--ds-prose-font, -apple-system, system-ui, sans-serif);
     font-size: var(--ds-prose-size, 14px);

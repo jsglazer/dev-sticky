@@ -1,6 +1,7 @@
 // The CodeMirror view side of Live Preview: turns the pure plan (plan.js) into decorations and
 // widgets. Kept thin; the decisions live in plan.js, which is tested headlessly.
-import { Decoration, EditorView, ViewPlugin, WidgetType } from "@codemirror/view";
+import { StateField } from "@codemirror/state";
+import { Decoration, EditorView, WidgetType } from "@codemirror/view";
 import { syntaxTree } from "@codemirror/language";
 import { planDecorations, toggledTaskMarker, isOpenableURL } from "./plan.js";
 import { renderMathToString } from "./mathRender.js";
@@ -67,8 +68,7 @@ class CheckboxWidget extends WidgetType {
 const bullet = Decoration.replace({ widget: new BulletWidget() });
 const hidden = Decoration.replace({});
 
-function build(view) {
-  const { state } = view;
+function build(state) {
   const selection = state.selection.ranges.map((r) => ({ from: r.from, to: r.to }));
   return decorationsFor(state.doc.toString(), syntaxTree(state), selection);
 }
@@ -109,39 +109,37 @@ export function decorationsFor(doc, tree, selection) {
   return Decoration.set(ranges, true);
 }
 
-export const livePreview = ViewPlugin.fromClass(
-  class {
-    constructor(view) {
-      this.decorations = safeBuild(view, Decoration.none);
-    }
-    update(update) {
-      if (update.docChanged || update.selectionSet || update.viewportChanged || syntaxTree(update.startState) !== syntaxTree(update.state)) {
-        this.decorations = safeBuild(update.view, this.decorations);
-      }
-    }
+/** A state field, not a view plugin: CodeMirror lets only a field replace text across a line break (math over several lines). */
+const previewDecorations = StateField.define({
+  create: (state) => safeBuild(state, Decoration.none),
+  update(decorations, transaction) {
+    const { startState, state } = transaction;
+    if (!transaction.docChanged && !transaction.selection && syntaxTree(startState) === syntaxTree(state)) return decorations;
+    return safeBuild(state, decorations.map(transaction.changes));
   },
-  {
-    decorations: (plugin) => plugin.decorations,
-    eventHandlers: {
-      mousedown(event) {
-        const target = event.target instanceof Element ? event.target.closest(".cm-sticky-link") : null;
-        if (!target) return false;
-        const url = target.getAttribute("data-url");
-        if (!url || !isOpenableURL(url)) return false;
-        event.preventDefault();
-        // The native navigation delegate cancels this navigation and opens the URL in the
-        // default browser (decision D11); the page itself never leaves the editor.
-        window.location.assign(url);
-        return true;
-      },
-    },
+  provide: (field) => EditorView.decorations.from(field),
+});
+
+const openLinks = EditorView.domEventHandlers({
+  mousedown(event) {
+    const target = event.target instanceof Element ? event.target.closest(".cm-sticky-link") : null;
+    if (!target) return false;
+    const url = target.getAttribute("data-url");
+    if (!url || !isOpenableURL(url)) return false;
+    event.preventDefault();
+    // The native navigation delegate cancels this navigation and opens the URL in the
+    // default browser (decision D11); the page itself never leaves the editor.
+    window.location.assign(url);
+    return true;
   },
-);
+});
+
+export const livePreview = [previewDecorations, openLinks];
 
 /** A planning error must never blank the note: fall back to the previous decorations. */
-function safeBuild(view, previous) {
+function safeBuild(state, previous) {
   try {
-    return build(view);
+    return build(state);
   } catch (error) {
     reportError("live preview", error);
     return previous;
@@ -156,11 +154,12 @@ export function reportError(where, error) {
 
 /**
  * CodeMirror's own styles are unlayered, so they beat every cascade layer. This theme hands the
- * font, size and line height back to the page (body, in @layer app-base), where the DevStyle
+ * font, size, line height and cursor colour back to the page (body, in @layer app-base), where the DevStyle
  * profile, global CSS and per-note CSS can set them.
  */
 export const inheritFontTheme = EditorView.theme({
   "&": { fontSize: "inherit", color: "inherit", backgroundColor: "transparent" },
   ".cm-scroller": { fontFamily: "inherit", lineHeight: "inherit" },
   ".cm-content": { fontFamily: "inherit" },
+  ".cm-cursor, .cm-dropCursor": { borderLeftColor: "var(--ds-cursor, currentColor)" },
 });

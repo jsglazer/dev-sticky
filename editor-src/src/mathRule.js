@@ -4,7 +4,7 @@
 // - A closing `$` must be preceded by a non-space character and must not be followed by a digit.
 // - `\$` is a literal dollar (never opens or closes).
 // - `$$` is always literal: there is no display math.
-// - A span cannot cross a line break.
+// - A span may run over several lines of one paragraph. A blank line ends it.
 // - An unclosed `$` is literal.
 
 const DOLLAR = 36; // $
@@ -26,6 +26,13 @@ function isEscaped(text, pos, lowerBound = 0) {
   return count % 2 === 1;
 }
 
+/** True when the line that starts at `pos` holds only spaces and tabs, or the text ends there. */
+function isBlankLine(text, pos) {
+  let i = pos;
+  while (text.charCodeAt(i) === 32 || text.charCodeAt(i) === 9 || text.charCodeAt(i) === 13) i++;
+  return i >= text.length || text.charCodeAt(i) === NEWLINE;
+}
+
 /**
  * If a math span opens at `pos` (which must hold a `$`), returns the index just past its closing
  * `$`; otherwise -1. `lowerBound` is where escape look-behind stops (the start of the inline text).
@@ -39,10 +46,10 @@ export function matchInlineMath(text, pos, lowerBound = 0) {
   if (isSpace(next) || isDigit(next)) return -1;
   for (let i = pos + 1; i < text.length; i++) {
     const code = text.charCodeAt(i);
-    if (code === NEWLINE) return -1; // no span crosses a line break
+    if (code === NEWLINE && isBlankLine(text, i + 1)) return -1; // no span crosses a blank line
     if (code === BACKSLASH) {
-      i++; // skip the escaped character (`\$` inside math is TeX's own literal dollar)
-      if (text.charCodeAt(i) === NEWLINE) return -1;
+      // skip the escaped character (`\$` inside math is TeX's own literal dollar), but not a line break
+      if (text.charCodeAt(i + 1) !== NEWLINE) i++;
       continue;
     }
     if (code !== DOLLAR) continue;

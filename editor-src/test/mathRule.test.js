@@ -29,7 +29,12 @@ const cases = [
   ["opening $ followed by a space", "$ x$", []],
   ["closing $ preceded by a space", "$x $", []],
   ["closing $ preceded by a space, later closer valid", "$x $y$", ["x $y"]],
-  ["span cannot cross a line break", "$a\nb$", []],
+  ["span can cross a line break", "$a\nb$", ["a\nb"]],
+  ["span can cross a line break after a row break", "$a \\\\\nb$", ["a \\\\\nb"]],
+  ["span cannot cross a blank line", "$a\n\nb$", []],
+  ["span cannot cross a line of spaces", "$a\n  \nb$", []],
+  ["closing dollar cannot start a line", "$PATH and\n$HOME", []],
+  ["amounts on two lines stay text", "$5 today\nand $10 later", []],
   ["two spans on one line", "$a$ and $b$", ["a", "b"]],
 ];
 
