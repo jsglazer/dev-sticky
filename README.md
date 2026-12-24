@@ -1,6 +1,6 @@
 # dev-sticky
 
-[![GitHub release](https://img.shields.io/github/v/release/jsglazer/dev-sticky?logo=github)](https://github.com/jsglazer/dev-sticky/releases) [![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/jsglazer/dev-sticky/blob/main/LICENSE) [![Made with Claude](https://img.shields.io/badge/Made_with-Claude-D97756?logo=anthropic)](https://claude.ai)
+[![GitHub release](https://img.shields.io/github/v/release/jsglazer/dev-sticky?logo=github)](https://github.com/jsglazer/dev-sticky/releases) [![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/jsglazer/dev-sticky/blob/main/LICENSE) [![Made with Claude](https://img.shields.io/badge/Made_with-Claude-D97756?logo=anthropic)](https://claude.ai) [![CI](https://github.com/jsglazer/dev-sticky/actions/workflows/ci.yml/badge.svg)](https://github.com/jsglazer/dev-sticky/actions/workflows/ci.yml) [![CodeQL](https://github.com/jsglazer/dev-sticky/actions/workflows/codeql.yml/badge.svg)](https://github.com/jsglazer/dev-sticky/actions/workflows/codeql.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/jsglazer/dev-sticky/badge)](https://securityscorecards.dev/viewer/?uri=github.com/jsglazer/dev-sticky)
 
 Markdown stickies with inline math for macOS, iPhone and iPad, synced through iCloud.
 
