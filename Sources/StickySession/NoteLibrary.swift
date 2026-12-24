@@ -149,6 +149,16 @@ public final class NoteLibrary {
         return allSaved
     }
 
+    /// Resolves a note's conflict banner. Keep Both first saves the other version as a new note, whose
+    /// id it returns; if that fails, it throws and the banner stays, so no version is lost.
+    @discardableResult
+    public func resolveConflict(_ id: NoteID, choice: ConflictChoice) throws -> NoteID? {
+        guard let session = sessions[id], let conflict = session.conflict else { return nil }
+        let other = choice == .keepBoth ? try createNote(from: conflict.theirs) : nil
+        session.resolveConflict(choice)
+        return other
+    }
+
     // MARK: - Creating and deleting
 
     /// Creates an empty note with `color` and the current date in its frontmatter.

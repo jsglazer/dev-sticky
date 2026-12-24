@@ -20,6 +20,20 @@ struct FileNoteStoreTests {
         #expect(try reopened.list().files.map(\.id) == [id])
     }
 
+    @Test("a second listing sees a change of the same length, a new file and a deleted one")
+    func listsAgain() throws {
+        let folder = TempFolder()
+        let store = FileNoteStore(directory: folder.url)
+        try folder.write("a.md", "one")
+        try folder.write("b.md", "bbb")
+        _ = try store.list()
+        try folder.write("a.md", "two")
+        try folder.write("c.md", "ccc")
+        try FileManager.default.removeItem(at: folder.url.appendingPathComponent("b.md"))
+        let texts = try Dictionary(uniqueKeysWithValues: store.list().files.map { ($0.id.rawValue, $0.text) })
+        #expect(texts == ["a.md": "two", "c.md": "ccc"])
+    }
+
     @Test("creating over an existing note fails")
     func createExisting() throws {
         let folder = TempFolder()

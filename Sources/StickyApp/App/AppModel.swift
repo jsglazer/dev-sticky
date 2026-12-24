@@ -150,11 +150,23 @@ final class AppModel {
     /// the text could not be stored; it stays in memory and shows again when the note is opened.
     @discardableResult
     func closeEditor(_ id: NoteID) -> Bool {
-        editors[id]?.detach()
-        editors[id] = nil
+        let editor = editors.removeValue(forKey: id)
+        // An unanswered conflict splits into two notes on close, so late text would have no clear home.
+        let hadConflict = library.sessions[id]?.conflict != nil
         let isStored = library.close(id)
+        if hadConflict || isStored == false {
+            editor?.detach()
+        } else {
+            editor?.release { [weak self] in self?.saveLateText(of: editor?.session) }
+        }
         if library.sessions[id]?.conflict == nil { conflicted.remove(id) }
         return isStored
+    }
+
+    /// The page posted its last keystrokes after its note was closed.
+    private func saveLateText(of session: NoteSession?) {
+        guard let session, session.isDirty, session.saveNow() == false else { return }
+        createNote(from: session.document, problem: "Could not save the last changes")
     }
 
     /// Stores every open note before the app ends, also those with an unanswered conflict. Returns the
@@ -192,15 +204,17 @@ final class AppModel {
     /// Resolves a conflict banner; Keep Both saves the other version as a new note.
     @discardableResult
     func resolveConflict(_ id: NoteID, choice: ConflictChoice) -> NoteID? {
-        guard let session = library.sessions[id] else { return nil }
-        let other = session.resolveConflict(choice)
-        conflicted.remove(id)
-        guard let other else { return nil }
         do {
-            return try library.createNote(from: other)
+            let other = try library.resolveConflict(id, choice: choice)
+            conflicted.remove(id)
+            return other
         } catch {
             errorMessage = "Could not keep the other version: \(error)"
             return nil
         }
+    }
+
+    private func createNote(from document: NoteDocument, problem: String) {
+        do { try library.createNote(from: document) } catch { errorMessage = "\(problem): \(error)" }
     }
 }

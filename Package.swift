@@ -22,7 +22,7 @@ let package = Package(
     ],
     dependencies: [
         // DevStyle (https://github.com/jsglazer/devstyle) is the only external Swift dependency (D12).
-        .package(url: "https://github.com/jsglazer/devstyle", exact: "1.0.6")
+        .package(url: "https://github.com/jsglazer/devstyle", exact: "1.0.10")
     ],
     targets: [
         .target(

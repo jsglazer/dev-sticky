@@ -1,10 +1,11 @@
 import Foundation
+import os
 import StickyCore
 
 // Adapted from DevNotes Sources/DevNotesSession/FileNoteStore.swift at commit ce64d39
 // (https://github.com/jsglazer/DevNotes), decision D12. Changes for dev-sticky: a synchronous
 // `NoteStore` interface (so quit and background saves never wait on another task), a base-checked
-// `write` that every save goes through, whole-file text (frontmatter + body), and no summary cache.
+// `write` that every save goes through, whole-file text (frontmatter + body), and a cache of file texts instead of summaries.
 
 /// One Markdown file per note in the notes folder: the app's iCloud container `Documents/` in
 /// production (D6), a temp folder in tests.
@@ -17,6 +18,14 @@ public final class FileNoteStore: NoteStore {
     public let directory: URL
     public let isUbiquitous: Bool
     private let useSystemTrash: Bool
+    /// The text of each file as last listed, so that a refresh reads only what changed.
+    private let known = OSAllocatedUnfairLock<[URL: KnownFile]>(initialState: [:])
+
+    private struct KnownFile {
+        let modifiedAt: Date
+        let size: Int
+        let text: String
+    }
 
     public static let recoverableDays = 30
 
@@ -41,7 +50,7 @@ public final class FileNoteStore: NoteStore {
     // MARK: - Listing
 
     public func list() throws -> NoteListing {
-        var keys: Set<URLResourceKey> = [.contentModificationDateKey]
+        var keys: Set<URLResourceKey> = [.contentModificationDateKey, .fileSizeKey]
         if isUbiquitous { keys.insert(.ubiquitousItemDownloadingStatusKey) }
         let contents: [URL]
         do {
@@ -51,6 +60,8 @@ public final class FileNoteStore: NoteStore {
         }
         var files: [NoteFile] = []
         var pending: Set<NoteID> = []
+        let old = known.withLock { $0 }
+        var new: [URL: KnownFile] = [:]
         for fileURL in contents {
             let name = fileURL.lastPathComponent
             if let placeholder = Self.noteName(fromPlaceholder: name) {
@@ -63,12 +74,20 @@ public final class FileNoteStore: NoteStore {
                 pending.insert(NoteID(name))
                 continue
             }
-            guard let text = try? coordinatedRead(fileURL) else {
+            // iCloud may hold a newer version of a file that is not `.current`; only reading fetches it.
+            let isCurrent = isUbiquitous == false || values?.ubiquitousItemDownloadingStatus == .current
+            let unchanged = old[fileURL].flatMap { isCurrent && $0.modifiedAt == values?.contentModificationDate && $0.size == values?.fileSize ? $0 : nil }
+            guard let text = try? unchanged?.text ?? coordinatedRead(fileURL) else {
                 pending.insert(NoteID(name))
                 continue
             }
+            // The date is from before the read, so a change during it is read again next time.
+            if let modifiedAt = values?.contentModificationDate, let size = values?.fileSize {
+                new[fileURL] = KnownFile(modifiedAt: modifiedAt, size: size, text: text)
+            }
             files.append(NoteFile(id: NoteID(name), text: text, modifiedAt: values?.contentModificationDate ?? .distantPast))
         }
+        known.withLock { [new] in $0 = new }
         files.sort { ($0.modifiedAt, $0.id) > ($1.modifiedAt, $1.id) }
         return NoteListing(files: files, pending: pending.subtracting(files.map(\.id)))
     }

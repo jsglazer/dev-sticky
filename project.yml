@@ -14,7 +14,7 @@ options:
 
 settings:
   base:
-    MARKETING_VERSION: "1.0.6"
+    MARKETING_VERSION: "1.0.7"
     ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: "PWGXN26URQ"
@@ -25,7 +25,7 @@ packages:
     path: .
   DevStyleKit:
     url: https://github.com/jsglazer/devstyle
-    exactVersion: 1.0.6
+    exactVersion: 1.0.10
 
 targets:
   DevSticky:

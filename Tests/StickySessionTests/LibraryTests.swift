@@ -150,6 +150,25 @@ struct LibraryTests {
         #expect(created.attributes.created != nil)
     }
 
+    @Test("Keep Both saves the other version as a new note and keeps mine here")
+    func keepBothResolves() throws {
+        let (folder, library, id) = try makeConflict()
+        let other = try #require(try library.resolveConflict(id, choice: .keepBoth))
+        #expect(library.sessions[id]?.conflict == nil)
+        #expect(NoteDocument.parse(try folder.read(id.rawValue)).body == "mine")
+        #expect(NoteDocument.parse(try folder.read(other.rawValue)).body == "theirs")
+    }
+
+    @Test("Keep Both leaves the conflict open when the new note cannot be made")
+    func keepBothFails() throws {
+        let (folder, library, id) = try makeConflict()
+        try FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: folder.url.path)
+        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: folder.url.path) }
+        #expect(throws: (any Error).self) { try library.resolveConflict(id, choice: .keepBoth) }
+        #expect(library.sessions[id]?.conflict?.theirs.body == "theirs")
+        #expect(library.sessions[id]?.body == "mine")
+    }
+
     @Test("delete removes the note recoverably and drops its session")
     func delete() throws {
         let (_, library) = make()

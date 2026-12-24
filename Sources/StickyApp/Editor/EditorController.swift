@@ -26,6 +26,9 @@ final class EditorController: NSObject, NoteEditorSink, WKNavigationDelegate {
 
     private(set) var webView: WKWebView?
     private var isReady = false
+    /// Changes whenever a release in progress no longer applies.
+    private var releases = 0
+    private static let releaseTimeout: TimeInterval = 1
 
     init(session: NoteSession, environment: EditorEnvironment, styles: @escaping () -> [StyleSheet]) {
         self.session = session
@@ -39,6 +42,7 @@ final class EditorController: NSObject, NoteEditorSink, WKNavigationDelegate {
 
     /// The web view to show, created on first use.
     func attach() -> WKWebView {
+        releases += 1
         if let webView { return webView }
         let webView = WKWebView(frame: .zero, configuration: environment.configuration)
         webView.navigationDelegate = self
@@ -59,8 +63,30 @@ final class EditorController: NSObject, NoteEditorSink, WKNavigationDelegate {
         return webView
     }
 
-    /// Releases the web view (sticky collapsed, hidden or closed). The text is already in Swift.
+    /// Releases the web view once the page has handed over its last keystrokes, which it otherwise
+    /// posts up to 150 ms after they were typed. A page that does not answer is released after
+    /// `releaseTimeout`. `attach()` before then keeps the web view.
+    func release(whenDone: (@MainActor () -> Void)? = nil) {
+        guard let webView, isReady else {
+            detach()
+            whenDone?()
+            return
+        }
+        releases += 1
+        let release = releases
+        let finish: @MainActor () -> Void = { [self] in
+            guard release == releases else { return }
+            detach()
+            whenDone?()
+        }
+        // The page posts its text before the call returns, and WebKit delivers both in that order.
+        webView.callAsyncJavaScript("window.stickyEditor.flush()", arguments: [:], in: nil, in: .page) { _ in finish() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.releaseTimeout) { finish() }
+    }
+
+    /// Releases the web view now. Text that the page has not posted yet is dropped.
     func detach() {
+        releases += 1
         guard let webView else { return }
         environment.unregister(webView)
         webView.navigationDelegate = nil

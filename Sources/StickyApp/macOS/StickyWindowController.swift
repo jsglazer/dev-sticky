@@ -78,9 +78,8 @@ final class StickyWindowController: NSWindowController, NSWindowDelegate {
 
     /// Show/Hide All: hide the window and release its web view (Swift keeps the text).
     func hide() {
-        editor.requestFlush()
         window?.orderOut(nil)
-        editor.detach()
+        editor.release()
     }
 
     var isVisible: Bool { window?.isVisible ?? false }
@@ -125,7 +124,6 @@ final class StickyWindowController: NSWindowController, NSWindowDelegate {
         guard let window else { return }
         if collapsed {
             if state.isCollapsed == false { expandedFrame = window.frame }
-            editor.requestFlush()
             let titleHeight = window.frame.height - window.contentLayoutRect.height
             let frame = NSRect(WindowGeometry.collapsedFrame(expanded: Rect(expandedFrame), titleHeight: titleHeight))
             state.isCollapsed = true
@@ -135,7 +133,7 @@ final class StickyWindowController: NSWindowController, NSWindowDelegate {
             window.minSize = NSSize(width: WindowGeometry.minimumSize.width, height: titleHeight)
             window.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: titleHeight)
             window.setFrame(frame, display: true, animate: animate)
-            editor.detach()
+            editor.release()
         } else {
             state.isCollapsed = false
             window.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
