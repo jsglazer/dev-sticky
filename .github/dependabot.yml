@@ -25,3 +25,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      npm:
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      # Major bumps need a look first, and each PR here also queues a macOS job.
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
