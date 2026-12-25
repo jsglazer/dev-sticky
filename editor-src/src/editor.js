@@ -5,7 +5,7 @@
 // edit from Swift is applied as a minimal change that keeps the selection, only when the editor still
 // holds the text Swift computed it against.
 import { EditorState, Compartment, Transaction } from "@codemirror/state";
-import { EditorView, keymap, drawSelection } from "@codemirror/view";
+import { EditorView, keymap, drawSelection, highlightActiveLine } from "@codemirror/view";
 import { defaultKeymap, history, historyKeymap, indentWithTab } from "@codemirror/commands";
 import { syntaxHighlighting } from "@codemirror/language";
 import { classHighlighter } from "@lezer/highlight";
@@ -39,6 +39,7 @@ const view = new EditorView({
     extensions: [
       history(),
       drawSelection(),
+      highlightActiveLine(),
       EditorView.lineWrapping,
       markdown({ base: commonmarkLanguage, extensions: stickyExtensions, completeHTMLTags: false }),
       syntaxHighlighting(classHighlighter),

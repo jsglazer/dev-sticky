@@ -154,7 +154,7 @@ export function reportError(where, error) {
 
 /**
  * CodeMirror's own styles are unlayered, so they beat every cascade layer. This theme hands the
- * font, size, line height and cursor colour back to the page (body, in @layer app-base), where the DevStyle
+ * font, size, line height, cursor and active-line colour back to the page (body, in @layer app-base), where the DevStyle
  * profile, global CSS and per-note CSS can set them.
  */
 export const inheritFontTheme = EditorView.theme({
@@ -162,4 +162,5 @@ export const inheritFontTheme = EditorView.theme({
   ".cm-scroller": { fontFamily: "inherit", lineHeight: "inherit" },
   ".cm-content": { fontFamily: "inherit" },
   ".cm-cursor, .cm-dropCursor": { borderLeftColor: "var(--ds-cursor, currentColor)" },
+  ".cm-activeLine": { backgroundColor: "revert-layer" },
 });

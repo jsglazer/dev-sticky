@@ -34,6 +34,12 @@
   .cm-scroller { font-family: inherit; line-height: inherit; overflow-x: hidden; }
   .cm-content { padding: 8px 10px 24px; caret-color: var(--ds-cursor, currentColor); }
   .cm-line { padding: 0; }
+  /* Only in the sticky that has the keyboard. An image and shadows, so that the background of code and the bar of a quote
+     stay visible, and the highlight reaches both edges. */
+  .cm-focused .cm-activeLine {
+    background-image: linear-gradient(var(--ds-active-line, transparent), var(--ds-active-line, transparent));
+    box-shadow: -10px 0 0 var(--ds-active-line, transparent), 10px 0 0 var(--ds-active-line, transparent);
+  }
   .cm-cursor { border-left-color: var(--ds-cursor, currentColor); }
   .cm-selectionBackground, .cm-focused .cm-selectionBackground { background: var(--ds-selection, Highlight) !important; }
 
@@ -42,6 +48,9 @@
   .cm-sticky-h2 { font-size: 1.25em; color: var(--ds-syn-heading-2, var(--ds-syn-heading, inherit)); }
   .cm-sticky-h3 { font-size: 1.12em; color: var(--ds-syn-heading-3, var(--ds-syn-heading, inherit)); }
   .cm-sticky-h4, .cm-sticky-h5, .cm-sticky-h6 { font-size: 1em; }
+  .cm-sticky-h4 { color: var(--ds-syn-heading-4, var(--ds-syn-heading, inherit)); }
+  .cm-sticky-h5 { color: var(--ds-syn-heading-5, var(--ds-syn-heading, inherit)); }
+  .cm-sticky-h6 { color: var(--ds-syn-heading-6, var(--ds-syn-heading, inherit)); }
   .cm-sticky-em { font-style: italic; }
   .cm-sticky-strong { font-weight: 700; }
   .cm-sticky-strike { text-decoration: line-through; }
@@ -57,7 +66,7 @@
   .cm-sticky-quote { border-left: 3px solid var(--ds-syn-quote, var(--ds-border, GrayText)); padding-left: 8px !important; color: var(--ds-syn-quote, inherit); }
   .cm-sticky-bullet { display: inline-block; min-width: 0.9em; color: var(--ds-muted, inherit); }
   .cm-sticky-listmark, .cm-sticky-taskmark { color: var(--ds-muted, inherit); }
-  .cm-sticky-task { margin: 0 0.35em 0 0; vertical-align: -0.1em; cursor: pointer; }
+  .cm-sticky-task { margin: 0 0.35em 0 0; vertical-align: -0.1em; cursor: pointer; accent-color: var(--ds-accent, auto); }
   .cm-sticky-math-src { font-family: var(--ds-mono-font, ui-monospace, monospace); color: var(--ds-syn-math, inherit); }
 
   /* Long inline formulas scroll inside their own box instead of widening the sticky (D3). */
