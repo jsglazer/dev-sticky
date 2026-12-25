@@ -10,6 +10,7 @@ import { defaultKeymap, history, historyKeymap, indentWithTab } from "@codemirro
 import { syntaxHighlighting } from "@codemirror/language";
 import { classHighlighter } from "@lezer/highlight";
 import { commonmarkLanguage, markdown, markdownKeymap } from "@codemirror/lang-markdown";
+import { codeLanguage } from "./languages.js";
 import { stickyExtensions } from "./syntax.js";
 import { livePreview, inheritFontTheme, reportError } from "./livePreview.js";
 import { createChangeReporter, canApplyRemote } from "./reporter.js";
@@ -41,7 +42,7 @@ const view = new EditorView({
       drawSelection(),
       highlightActiveLine(),
       EditorView.lineWrapping,
-      markdown({ base: commonmarkLanguage, extensions: stickyExtensions, completeHTMLTags: false }),
+      markdown({ base: commonmarkLanguage, extensions: stickyExtensions, codeLanguages: codeLanguage, completeHTMLTags: false }),
       syntaxHighlighting(classHighlighter),
       keymap.of([...markdownKeymap, ...defaultKeymap, ...historyKeymap, indentWithTab]),
       livePreview,

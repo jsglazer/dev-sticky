@@ -7,7 +7,9 @@
 //   when any selection range touches them, including a caret directly before or after them.
 // - Line-level markers (heading `#`, blockquote `>`) show when the selection touches the line.
 // - List bullets and task boxes show their source when the selection touches the marker itself.
-// - Fenced code is styled only (no syntax highlighting); tables, HTML, images and `$$` stay source.
+// - Fenced code is styled; its syntax colours come from the language the fence names. Tables, HTML, images and `$$` stay source.
+
+import { codeLanguage } from "./languages.js";
 
 /** @typedef {{from: number, to: number}} Range */
 
@@ -185,9 +187,11 @@ export function planDecorations(doc, tree, selection) {
         }
         case "FencedCode":
         case "CodeBlock": {
+          const info = node.getChild("CodeInfo");
+          const cls = info && codeLanguage(doc.slice(info.from, info.to)) ? "cm-sticky-codeblock cm-sticky-highlighted" : "cm-sticky-codeblock";
           for (let pos = from; pos <= to; ) {
             const l = line(pos);
-            items.push({ kind: "line", from: l.from, cls: "cm-sticky-codeblock" });
+            items.push({ kind: "line", from: l.from, cls });
             pos = l.to + 1;
           }
           return false;

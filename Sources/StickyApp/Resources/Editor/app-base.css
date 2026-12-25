@@ -61,6 +61,17 @@
   }
   .cm-sticky-code { background: color-mix(in srgb, var(--ds-editor-fg, CanvasText) 8%, transparent); border-radius: var(--ds-radius-small, 3px); }
   .cm-sticky-codeblock { background: color-mix(in srgb, var(--ds-editor-fg, CanvasText) 6%, transparent); }
+  /* Code whose fence names a language. The classes come from CodeMirror's classHighlighter. */
+  .cm-sticky-highlighted { color: var(--ds-editor-fg, inherit); }
+  .cm-sticky-highlighted :is(.tok-keyword, .tok-operatorKeyword) { color: var(--ds-syn-keyword, inherit); }
+  .cm-sticky-highlighted :is(.tok-string, .tok-string2, .tok-literal, .tok-inserted) { color: var(--ds-syn-math, inherit); }
+  .cm-sticky-highlighted .tok-number { color: var(--ds-syn-number, inherit); }
+  .cm-sticky-highlighted :is(.tok-atom, .tok-bool, .tok-variableName2, .tok-macroName) { color: var(--ds-syn-atom, inherit); }
+  .cm-sticky-highlighted :is(.tok-typeName, .tok-className, .tok-namespace) { color: var(--ds-syn-env, inherit); }
+  .cm-sticky-highlighted .tok-comment { color: var(--ds-syn-comment, inherit); font-style: italic; }
+  .cm-sticky-highlighted .tok-punctuation { color: var(--ds-syn-bracket, inherit); }
+  .cm-sticky-highlighted :is(.tok-meta, .tok-labelName) { color: var(--ds-syn-meta, inherit); }
+  .cm-sticky-highlighted :is(.tok-invalid, .tok-deleted) { color: var(--ds-syn-error, inherit); }
   .cm-sticky-link { color: var(--ds-link, LinkText); text-decoration: underline; cursor: pointer; }
   .cm-sticky-link-src { color: var(--ds-syn-link, var(--ds-link, LinkText)); }
   .cm-sticky-quote { border-left: 3px solid var(--ds-syn-quote, var(--ds-border, GrayText)); padding-left: 8px !important; color: var(--ds-syn-quote, inherit); }
