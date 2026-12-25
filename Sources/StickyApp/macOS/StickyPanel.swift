@@ -28,5 +28,11 @@ final class StickyPanel: NSPanel {
     override func zoom(_ sender: Any?) {
         if let onZoom { onZoom() } else { super.zoom(sender) }
     }
+
+    /// Escape collapses or expands the sticky. A panel would close itself. Holding the key toggles once.
+    override func cancelOperation(_ sender: Any?) {
+        if let event = NSApp.currentEvent, event.type == .keyDown, event.isARepeat { return }
+        onZoom?()
+    }
 }
 #endif
